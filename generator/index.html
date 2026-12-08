@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator tatuaży — InkVision</title>
+<style>
+  :root{--bg:#0d0d0d;--panel:#171717;--panel2:#1f1f1f;--text:#f2ede3;--muted:#a89f8d;
+    --gold:#c9a227;--red:#b3232a;--line:#2c2c2c;--ok:#3fae6a}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--text);
+    max-width:880px;margin:0 auto;padding:16px;line-height:1.5}
+  h1{font-size:26px;margin:6px 0 2px;letter-spacing:.5px}
+  h1 span{color:var(--gold)}
+  h2{font-size:19px;margin:0 0 10px}
+  h3{font-size:15px;margin:14px 0 6px;color:var(--gold)}
+  .sub{color:var(--muted);margin:0 0 14px}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;font-weight:700;margin:2px 4px 2px 0}
+  .badge.demo{background:#3a2b00;color:#ffd75e;border:1px solid #6b5200}
+  .badge.free{background:#12351f;color:#7fe0a4;border:1px solid #2c6b44}
+  .badge.live{background:#12351f;color:#7fe0a4;border:1px solid #2c6b44}
+  .badge.used{background:#2a2a2a;color:var(--muted);border:1px solid var(--line)}
+  .steps{display:flex;gap:8px;margin:16px 0}
+  .step{flex:1;text-align:center;padding:9px 4px;border-radius:10px;background:var(--panel);
+    border:1px solid var(--line);font-weight:700;font-size:14px;cursor:pointer;color:var(--muted)}
+  .step.active{border-color:var(--gold);color:var(--gold);background:#221d0e}
+  .step.done{color:var(--ok);border-color:#2c6b44}
+  section{display:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  section.active{display:block}
+  label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+  input,select,textarea{width:100%;padding:10px;font-size:15px;box-sizing:border-box;
+    background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px}
+  textarea{resize:vertical}
+  input[type=range]{padding:0}
+  input[type=checkbox]{width:auto}
+  button{padding:12px 18px;font-size:15px;cursor:pointer;margin:8px 8px 8px 0;border-radius:9px;
+    border:1px solid var(--gold);background:var(--gold);color:#111;font-weight:700}
+  button.secondary{background:transparent;color:var(--gold)}
+  button.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{padding:8px 13px;border-radius:20px;border:1px solid var(--line);background:var(--panel2);
+    cursor:pointer;font-size:14px}
+  .chip.sel{border-color:var(--gold);color:var(--gold);background:#221d0e;font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .card{border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:#fff}
+  .card img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+  .card.sel{outline:3px solid var(--gold);outline-offset:-3px}
+  .card .cap{padding:6px 8px;font-size:13px;color:#222;background:#fff;font-weight:600}
+  .card .cap small{display:block;color:#666;font-weight:400}
+  .note{background:#221d0e;border:1px solid #6b5200;color:#ffd75e;padding:12px;border-radius:9px;font-size:14px}
+  .warn{background:#2a0f10;border:1px solid #6b2023;color:#ffb3b5;padding:12px;border-radius:9px;font-size:14px}
+  .okbox{background:#12351f;border:1px solid #2c6b44;color:#7fe0a4;padding:12px;border-radius:9px;font-size:14px}
+  canvas{max-width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;touch-action:none}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.row{grid-template-columns:1fr}}
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;background:#fff}
+  .thumbs img.sel{border-color:var(--gold)}
+  .cta{background:linear-gradient(135deg,#221d0e,#2a0f10);border:1px solid var(--gold);border-radius:14px;
+    padding:18px;text-align:center}
+  .cta a{color:var(--gold);font-weight:800}
+  .cta .big{font-size:19px;font-weight:800;margin:4px 0}
+  .small{font-size:13px;color:var(--muted)}
+  .slider-val{font-weight:700;color:var(--gold)}
+  #selftest-output{white-space:pre-wrap;font-family:monospace;font-size:13px}
+</style>
+</head>
+<body>
+
+<h1>Generator tatuaży <span>— InkVision</span></h1>
+<p class="sub">Wymyśl wzór → zobacz go na swojej skórze → pobierz szablon do druku. Projektuję i dopasowuję wzory pod Ciebie.</p>
+<p>
+  <span id="modeBadge" class="badge demo">TRYB DEMO — przykładowe wzory</span>
+  <span id="freeBadge" class="badge free">🎁 Pierwszy podgląd za darmo</span>
+</p>
+
+<div class="steps">
+  <div class="step active" data-step="1" onclick="goStep(1)">1 · Wzór</div>
+  <div class="step" data-step="2" onclick="goStep(2)">2 · Na skórze</div>
+  <div class="step" data-step="3" onclick="goStep(3)">3 · Szablon</div>
+</div>
+
+<!-- ============ KROK 1: GENERATOR ============ -->
+<section id="sec1" class="active">
+  <h2>1 · Wygeneruj wzór</h2>
+  <p id="demoNote" class="note">Tryb demo: pokazuję 4 przykładowe wzory z moich plansz. Prawdziwe generowanie z Twojego opisu ruszy po podpięciu klucza API (Cloudflare / NVIDIA / fal.ai) — patrz DEPLOY.md. Prompt poniżej możesz już dziś wkleić np. na build.nvidia.com.</p>
+  <p id="liveNote" class="okbox" style="display:none">Generowanie na żywo włączone — provider: <b id="liveProvider"></b>.</p>
+
+  <label for="idea">Pomysł na wzór (po polsku, jak napiszesz w DM)</label>
+  <textarea id="idea" rows="2" placeholder="np. jaskółka z kotwicą, na przedramię"></textarea>
+
+  <label>Styl</label>
+  <div class="chips" id="styleChips"></div>
+
+  <div class="row">
+    <div><label for="placement">Miejsce na ciele</label>
+      <select id="placement">
+        <option value="forearm">przedramię</option><option value="upper arm">ramię</option>
+        <option value="shoulder">bark</option><option value="chest">klatka piersiowa</option>
+        <option value="back">plecy</option><option value="calf">łydka</option>
+        <option value="thigh">udo</option><option value="wrist">nadgarstek</option>
+      </select></div>
+    <div><label for="provider">Silnik generowania</label>
+      <select id="provider">
+        <option value="cloudflare">Cloudflare — FLUX schnell (darmowy)</option>
+        <option value="nvidia">NVIDIA — FLUX.1-dev (darmowy trial)</option>
+        <option value="fal">fal.ai — FLUX schnell (grosze)</option>
+      </select></div>
+  </div>
+
+  <label for="promptOut">Gotowy prompt (po angielsku, do modelu obrazów)</label>
+  <textarea id="promptOut" rows="4" readonly></textarea>
+  <button type="button" class="secondary" id="copyPrompt">Kopiuj prompt</button>
+  <span id="copyInfo" class="small"></span>
+
+  <p><button type="button" id="genBtn">Generuj 4 warianty</button></p>
+  <p id="genStatus" class="small"></p>
+  <div class="grid" id="results"></div>
+</section>
+
+<!-- ============ KROK 2: PODGLĄD NA SKÓRZE ============ -->
+<section id="sec2">
+  <h2>2 · Zobacz wzór na swojej skórze</h2>
+  <label for="skinFile">Zdjęcie skóry (ręka, ramię, plecy…)</label>
+  <input type="file" id="skinFile" accept="image/*">
+  <button type="button" class="ghost" id="demoSkin">Użyj przykładowej skóry (demo)</button>
+  <span class="small">Zdjęcie nie opuszcza przeglądarki — nic nie wysyłamy na serwer.</span>
+
+  <h3>Wzór do nałożenia</h3>
+  <div class="thumbs" id="designThumbs"></div>
+  <label for="ownDesign">…albo wgraj własny wzór (PNG/JPG)</label>
+  <input type="file" id="ownDesign" accept="image/*">
+
+  <div style="margin:12px 0">
+    <button type="button" class="secondary" id="modeToggle">Widok: na skórze</button>
+    <span class="small">Przeciągnij wzór po zdjęciu, żeby ustawić miejsce.</span>
+  </div>
+  <canvas id="skinCanvas" width="900" height="900"></canvas>
+
+  <div class="row">
+    <div><label for="ovScale">Skala wzoru: <span class="slider-val" id="ovScaleVal">35%</span></label>
+      <input type="range" id="ovScale" min="10" max="100" value="35"></div>
+    <div><label for="ovRot">Rotacja: <span class="slider-val" id="ovRotVal">0°</span></label>
+      <input type="range" id="ovRot" min="-180" max="180" value="0"></div>
+    <div><label for="ovOp">Krycie: <span class="slider-val" id="ovOpVal">85%</span></label>
+      <input type="range" id="ovOp" min="30" max="100" value="85"></div>
+    <div><label for="ovBlend">Tryb mieszania</label>
+      <select id="ovBlend"><option value="multiply">multiply — jak tusz na skórze</option><option value="source-over">normalny</option></select></div>
+  </div>
+  <p>
+    <button type="button" id="dlPreview">Pobierz podgląd PNG</button>
+    <button type="button" class="secondary" id="toStencil">Użyj tego wzoru do szablonu →</button>
+  </p>
+  <p id="previewInfo" class="small"></p>
+</section>
+
+<!-- ============ KROK 3: SZABLON ============ -->
+<section id="sec3">
+  <h2>3 · Szablon do druku (300 DPI)</h2>
+  <p class="small">Z wybranego wzoru robię czarno-biały szablon: próg czerni, odbicie lustrzane (jak stencil na skórę) i prawdziwy rozmiar w cm.</p>
+  <label for="stFile">Wzór do szablonu (albo użyj wybranego z kroku 1/2)</label>
+  <input type="file" id="stFile" accept="image/*">
+  <button type="button" class="ghost" id="useSelected">Użyj wybrany wzór</button>
+  <div class="row">
+    <div><label for="prog">Próg czerni (0–255, niżej = grubsze linie): <span class="slider-val" id="progVal">160</span></label>
+      <input type="range" id="prog" min="60" max="230" value="160"></div>
+    <div><label for="szer">Szerokość wydruku (cm)</label>
+      <input type="number" id="szer" min="3" max="28" step="0.5" value="10"></div>
+  </div>
+  <label><input type="checkbox" id="mirror" checked> Odbij lustrzanie (jak stencil na skórę)</label>
+  <label><input type="checkbox" id="invert"> Odwróć (jeśli wzór jest biały na czarnym)</label>
+  <p id="stInfo" class="small">Wczytaj wzór, żeby zobaczyć podgląd i rozmiar w pikselach.</p>
+  <div class="row">
+    <div><h3>Oryginał</h3><canvas id="src"></canvas></div>
+    <div><h3>Szablon</h3><canvas id="out"></canvas></div>
+  </div>
+  <p>
+    <button type="button" id="dlStencil">Pobierz szablon PNG (300 DPI)</button>
+    <button type="button" class="secondary noprint" id="printBtn">Drukuj (100%, bez dopasowania)</button>
+  </p>
+  <p class="warn" id="a4warn"></p>
+  <div id="printArea" style="display:none"><img id="printImg" alt="szablon do wydruku"></div>
+</section>
+
+<!-- ============ CTA ============ -->
+<div class="cta">
+  <div class="big">Pierwszy podgląd za darmo 🎁</div>
+  <p style="margin:6px 0">Podoba Ci się wzór? Finalną wersję projektuję i dopasowuję pod Ciebie i Twoje miejsce na ciele — z wizualizacją na skórze przed wykonaniem.</p>
+  <p style="margin:6px 0"><b>Napisz WZÓR w DM</b> → <a href="https://www.instagram.com/_ai_conic/" target="_blank" rel="noopener">@_ai_conic</a> na Instagramie</p>
+  <p class="small" id="freeStatus">Darmowy podgląd: dostępny — wygeneruj wzór i pobierz podgląd.</p>
+</div>
+
+<p id="selftest-output"></p>
+
+<script src="api.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const state = {
+  designs: [], selected: -1, selectedSrc: null,
+  skinImg: null, designImg: null,
+  ov: { x: 0.5, y: 0.5, scale: 0.35, rot: 0, op: 0.85, blend: 'multiply', skinMode: true },
+  stencilImg: null,
+};
+
+// ---------- helpers (testowalne, wystawione jako window.__inkvision) ----------
+function cmToPx(cm, dpi) { return Math.round(cm / 2.54 * dpi); }
+function applyThreshold(ctx, w, h, threshold, invert) {
+  const d = ctx.getImageData(0, 0, w, h), p = d.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const g = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+    let v = g < threshold ? 0 : 255;
+    if (invert) v = 255 - v;
+    p[i] = p[i + 1] = p[i + 2] = v; p[i + 3] = 255;
+  }
+  ctx.putImageData(d, 0, 0);
+}
+function stencilFitsA4(wCm, pxH, dpi) {
+  return !(wCm > 19 || pxH / dpi * 2.54 > 27);
+}
+window.__inkvision = { cmToPx, applyThreshold, stencilFitsA4 };
+
+// ---------- kroki ----------
+function goStep(n) {
+  document.querySelectorAll('.step').forEach(el => {
+    el.classList.toggle('active', +el.dataset.step === n);
+    el.classList.toggle('done', +el.dataset.step < n);
+  });
+  document.querySelectorAll('section').forEach(el => el.classList.remove('active'));
+  $('sec' + n).classList.add('active');
+  if (n === 2) renderSkin();
+  if (n === 3 && state.selectedSrc) loadStencilFromSrc(state.selectedSrc);
+}
+
+// ---------- krok 1: style + prompt ----------
+let curStyle = 'blackwork';
+function renderChips() {
+  $('styleChips').innerHTML = '';
+  Object.entries(TattooGen.STYLES).forEach(([key, s]) => {
+    const b = document.createElement('span');
+    b.className = 'chip' + (key === curStyle ? ' sel' : '');
+    b.textContent = s.label;
+    b.onclick = () => { curStyle = key; renderChips(); buildPromptUI(); };
+    $('styleChips').appendChild(b);
+  });
+}
+function buildPromptUI() {
+  $('promptOut').value = TattooGen.buildPrompt($('idea').value, curStyle, $('placement').value);
+}
+['idea', 'placement'].forEach(id => $(id).addEventListener('input', buildPromptUI));
+$('copyPrompt').onclick = async () => {
+  try { await navigator.clipboard.writeText($('promptOut').value); $('copyInfo').textContent = 'Skopiowano.'; }
+  catch (e) { $('promptOut').select(); $('copyInfo').textContent = 'Zaznaczono — Ctrl+C.'; }
+};
+$('provider').addEventListener('change', () => { TattooGen.CONFIG.provider = $('provider').value; });
+
+$('genBtn').onclick = async () => {
+  $('genBtn').disabled = true;
+  $('genStatus').textContent = TattooGen.isDemo()
+    ? 'Tryb demo — pokazuję przykładowe wzory…'
+    : 'Generuję 4 warianty, chwilę…';
+  try {
+    state.designs = await TattooGen.generate({
+      idea: $('idea').value, style: curStyle, placement: $('placement').value,
+    });
+    renderResults();
+    $('genStatus').textContent = TattooGen.isDemo()
+      ? 'To przykładowe wzory (demo). Po podpięciu klucza API będą tu Twoje 4 warianty z opisu.'
+      : 'Gotowe — kliknij wariant, żeby zobaczyć go na skórze albo zrobić szablon.';
+    if (state.designs.length) selectDesign(0);
+  } catch (e) {
+    $('genStatus').textContent = 'Nie udało się wygenerować: ' + e.message +
+      ' Sprawdź klucz API / Workera (DEPLOY.md) albo spróbuj później.';
+  }
+  $('genBtn').disabled = false;
+};
+
+function renderResults() {
+  const g = $('results'); g.innerHTML = '';
+  state.designs.forEach((d, i) => {
+    const c = document.createElement('div');
+    c.className = 'card' + (i === state.selected ? ' sel' : '');
+    c.innerHTML = '<img alt="wariant"><div class="cap">' + d.label +
+      '<small>Kliknij, żeby wybrać</small></div>';
+    c.querySelector('img').src = d.src;
+    c.onclick = () => selectDesign(i);
+    g.appendChild(c);
+  });
+  renderThumbs();
+}
+function selectDesign(i) {
+  state.selected = i;
+  state.selectedSrc = state.designs[i].src;
+  renderResults();
+  loadDesignImage(state.selectedSrc);
+}
+function loadDesignImage(src) {
+  const img = new Image();
+  img.onload = () => { state.designImg = img; renderSkin(); };
+  img.src = src;
+}
+function renderThumbs() {
+  const t = $('designThumbs'); t.innerHTML = '';
+  state.designs.forEach((d, i) => {
+    const im = document.createElement('img');
+    im.src = d.src; im.alt = d.label;
+    if (i === state.selected) im.className = 'sel';
+    im.onclick = () => selectDesign(i);
+    t.appendChild(im);
+  });
+}
+
+// ---------- krok 2: podgląd na skórze ----------
+function makeDemoSkin() {
+  const c = document.createElement('canvas'); c.width = 900; c.height = 900;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 900, 900);
+  g.addColorStop(0, '#e8b98d'); g.addColorStop(0.5, '#d9a276'); g.addColorStop(1, '#c98f66');
+  x.fillStyle = g; x.fillRect(0, 0, 900, 900);
+  // subtelny szum skóry
+  for (let i = 0; i < 9000; i++) {
+    x.fillStyle = 'rgba(120,70,40,' + (Math.random() * 0.05) + ')';
+    x.fillRect(Math.random() * 900, Math.random() * 900, 2, 2);
+  }
+  const img = new Image();
+  img.onload = () => { state.skinImg = img; renderSkin(); };
+  img.src = c.toDataURL('image/png');
+}
+$('demoSkin').onclick = makeDemoSkin;
+$('skinFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => { state.skinImg = img; renderSkin(); };
+  img.src = URL.createObjectURL(f);
+});
+$('ownDesign').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    state.designImg = img; state.selectedSrc = img.src;
+    state.designs.push({ src: img.src, label: 'Twój wzór', demo: false });
+    renderThumbs(); renderSkin();
+  };
+  img.src = URL.createObjectURL(f);
+});
+
+function renderSkin() {
+  const cv = $('skinCanvas'), ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (state.ov.skinMode && state.skinImg) {
+    const s = Math.max(cv.width / state.skinImg.width, cv.height / state.skinImg.height);
+    const w = state.skinImg.width * s, h = state.skinImg.height * s;
+    ctx.drawImage(state.skinImg, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+  } else {
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  }
+  if (!state.designImg) {
+    ctx.fillStyle = state.ov.skinMode ? 'rgba(0,0,0,.55)' : '#888';
+    ctx.font = '28px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(state.ov.skinMode
+      ? 'Wgraj zdjęcie skóry i wybierz wzór'
+      : 'Wybierz wzór w kroku 1', cv.width / 2, cv.height / 2);
+    return;
+  }
+  const o = state.ov;
+  const size = cv.width * o.scale;
+  const cx = o.x * cv.width, cy = o.y * cv.height;
+  ctx.save();
+  ctx.translate(cx, cy); ctx.rotate(o.rot * Math.PI / 180);
+  ctx.globalAlpha = o.op; ctx.globalCompositeOperation = o.blend;
+  ctx.drawImage(state.designImg, -size / 2, -size / 2, size, size);
+  ctx.restore();
+  $('previewInfo').textContent = state.ov.skinMode
+    ? 'Podgląd na skórze — przeciągnij wzór, żeby zmienić miejsce.'
+    : 'Sam wzór na białym tle.';
+}
+$('modeToggle').onclick = () => {
+  state.ov.skinMode = !state.ov.skinMode;
+  $('modeToggle').textContent = state.ov.skinMode ? 'Widok: na skórze' : 'Widok: sam wzór';
+  renderSkin();
+};
+// przeciąganie wzoru
+(function () {
+  const cv = $('skinCanvas');
+  let drag = false;
+  const pos = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+  };
+  cv.addEventListener('pointerdown', e => { drag = true; cv.setPointerCapture(e.pointerId); const p = pos(e); state.ov.x = p.x; state.ov.y = p.y; renderSkin(); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; const p = pos(e); state.ov.x = p.x; state.ov.y = p.y; renderSkin(); });
+  cv.addEventListener('pointerup', () => { drag = false; });
+})();
+[['ovScale', 'scale', v => v / 100, v => Math.round(v) + '%', 'ovScaleVal'],
+ ['ovRot', 'rot', v => v, v => v + '°', 'ovRotVal'],
+ ['ovOp', 'op', v => v / 100, v => v + '%', 'ovOpVal']].forEach(([id, key, conv, fmt, valId]) => {
+  $(id).addEventListener('input', e => {
+    state.ov[key] = conv(+e.target.value);
+    $(valId).textContent = fmt(+e.target.value);
+    renderSkin();
+  });
+});
+$('ovBlend').addEventListener('change', e => { state.ov.blend = e.target.value; renderSkin(); });
+
+$('dlPreview').onclick = () => {
+  if (!state.designImg) { alert('Najpierw wybierz wzór.'); return; }
+  renderSkin();
+  const a = document.createElement('a');
+  a.download = 'podglad-na-skorze.png';
+  a.href = $('skinCanvas').toDataURL('image/png');
+  a.click();
+  markFreeUsed();
+};
+$('toStencil').onclick = () => {
+  if (!state.selectedSrc && !state.designImg) { alert('Najpierw wybierz wzór.'); return; }
+  if (state.designImg) state.stencilImg = state.designImg;
+  goStep(3);
+  renderStencil();
+};
+
+// ---------- krok 3: szablon (z prototypu stencil-mvp) ----------
+function loadStencilFromSrc(src) {
+  const img = new Image();
+  img.onload = () => { state.stencilImg = img; renderStencil(); };
+  img.src = src;
+}
+$('useSelected').onclick = () => {
+  if (!state.selectedSrc) { alert('Najpierw wybierz wzór w kroku 1.'); return; }
+  loadStencilFromSrc(state.selectedSrc);
+};
+$('stFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => { state.stencilImg = img; renderStencil(); };
+  img.src = URL.createObjectURL(f);
+});
+function renderStencil() {
+  const img = state.stencilImg; if (!img) return;
+  const t = +$('prog').value; $('progVal').textContent = t;
+  const wCm = +$('szer').value || 10, dpi = 300;
+  const pxW = cmToPx(wCm, dpi), pxH = Math.round(pxW * img.height / img.width);
+  const sc = $('src'), oc = $('out');
+  sc.width = oc.width = Math.min(pxW, 900);
+  sc.height = oc.height = Math.round(sc.width * img.height / img.width);
+  const sctx = sc.getContext('2d'); sctx.drawImage(img, 0, 0, sc.width, sc.height);
+  const octx = oc.getContext('2d'); octx.fillStyle = '#fff'; octx.fillRect(0, 0, oc.width, oc.height);
+  octx.save();
+  if ($('mirror').checked) { octx.translate(oc.width, 0); octx.scale(-1, 1); }
+  octx.drawImage(img, 0, 0, oc.width, oc.height); octx.restore();
+  applyThreshold(octx, oc.width, oc.height, t, $('invert').checked);
+  $('stInfo').textContent = 'Szablon: ' + pxW + ' × ' + pxH + ' px przy 300 DPI = ' + wCm + ' cm szerokości.';
+  $('a4warn').textContent = stencilFitsA4(wCm, pxH, dpi)
+    ? 'Mieści się na A4 (przy marginesach drukarki). Drukuj w 100%, bez „dopasuj do strony".'
+    : 'Uwaga: ten rozmiar nie mieści się na A4 w pionie — zmniejsz szerokość albo drukuj na A3.';
+  document.documentElement.style.setProperty('--print-w-cm', wCm + 'cm');
+}
+['prog', 'szer', 'mirror', 'invert'].forEach(id => $(id).addEventListener('input', renderStencil));
+$('dlStencil').onclick = () => {
+  const img = state.stencilImg; if (!img) { alert('Najpierw wczytaj wzór.'); return; }
+  const wCm = +$('szer').value || 10, pxW = cmToPx(wCm, 300), pxH = Math.round(pxW * img.height / img.width);
+  const c = document.createElement('canvas'); c.width = pxW; c.height = pxH;
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, pxW, pxH);
+  ctx.save();
+  if ($('mirror').checked) { ctx.translate(pxW, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(img, 0, 0, pxW, pxH); ctx.restore();
+  applyThreshold(ctx, pxW, pxH, +$('prog').value, $('invert').checked);
+  const a = document.createElement('a');
+  a.download = 'stencil-' + wCm + 'cm-300dpi.png'; a.href = c.toDataURL('image/png'); a.click();
+};
+$('printBtn').onclick = () => {
+  if (!state.stencilImg) { alert('Najpierw wczytaj wzór.'); return; }
+  $('printImg').src = $('out').toDataURL('image/png');
+  $('printArea').style.display = 'block'; window.print(); $('printArea').style.display = 'none';
+};
+
+// ---------- darmowy podgląd (magnes, nie twarda blokada) ----------
+function markFreeUsed() {
+  try { localStorage.setItem('inkvision_free_used', '1'); } catch (e) {}
+  refreshFreeBadge();
+}
+function refreshFreeBadge() {
+  let used = false;
+  try { used = localStorage.getItem('inkvision_free_used') === '1'; } catch (e) {}
+  $('freeBadge').className = 'badge ' + (used ? 'used' : 'free');
+  $('freeBadge').textContent = used ? 'Darmowy podgląd wykorzystany' : '🎁 Pierwszy podgląd za darmo';
+  $('freeStatus').textContent = used
+    ? 'Darmowy podgląd wykorzystany — kolejne wzory i finalne dopracowanie: napisz WZÓR w DM.'
+    : 'Darmowy podgląd: dostępny — wygeneruj wzór i pobierz podgląd.';
+}
+
+// ---------- start ----------
+function init() {
+  renderChips(); buildPromptUI(); refreshFreeBadge();
+  TattooGen.CONFIG.provider = $('provider').value;
+  if (TattooGen.isDemo()) {
+    $('modeBadge').textContent = 'TRYB DEMO — przykładowe wzory';
+    $('demoNote').style.display = 'block'; $('liveNote').style.display = 'none';
+  } else {
+    $('modeBadge').textContent = 'GENEROWANIE NA ŻYWO';
+    $('modeBadge').className = 'badge live';
+    $('liveProvider').textContent = TattooGen.CONFIG.provider;
+    $('demoNote').style.display = 'none'; $('liveNote').style.display = 'block';
+  }
+  renderSkin();
+  // autotest: ?selftest=1 — do weryfikacji offline (nie wymaga API)
+  if (new URLSearchParams(location.search).get('selftest') === '1') runSelfTest();
+}
+async function runSelfTest() {
+  const out = [];
+  try {
+    const p = TattooGen.buildPrompt('jaskółka z kotwicą', 'blackwork', 'forearm');
+    out.push('prompt OK: ' + (p.includes('black line art') && p.includes('jaskółka') ? 'TAK' : 'NIE'));
+    const designs = await TattooGen.generate({ idea: 'test', style: 'blackwork', placement: 'forearm' });
+    out.push('demo generate: ' + designs.length + ' warianty');
+    state.designs = designs; selectDesign(0);
+    out.push('select: ' + (state.selectedSrc ? 'TAK' : 'NIE'));
+    makeDemoSkin();
+    await new Promise(r => setTimeout(r, 300));
+    out.push('skin demo: ' + (state.skinImg ? 'TAK' : 'NIE'));
+    state.stencilImg = state.designImg;
+    renderStencil();
+    out.push('stencil render: ' + ($('stInfo').textContent.includes('300 DPI') ? 'TAK' : 'NIE'));
+    out.push('dpi math 10cm=' + cmToPx(10, 300) + 'px (oczekiwane 1181)');
+    out.push('A4 10cm=' + (stencilFitsA4(10, 1181, 300) ? 'miesci sie' : 'nie miesci') +
+      ' / A4 25cm=' + (stencilFitsA4(25, 2000, 300) ? 'miesci sie' : 'nie miesci'));
+    out.push('SELFTEST OK');
+  } catch (e) { out.push('SELFTEST FAIL: ' + e.message); }
+  $('selftest-output').textContent = out.join('\n');
+  document.title = out[out.length - 1];
+}
+init();
+</script>
+</body>
+</html>

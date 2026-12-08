@@ -1,0 +1,77 @@
+// api.js — warstwa providerów generowania wzorów tatuaży.
+// ZERO kluczy API w tym pliku. Klucz żyje wyłącznie w sekretach Workera
+// (Cloudflare Worker: wrangler secret put ...) — patrz worker/worker.js i DEPLOY.md.
+//
+// Tryb demo: CONFIG.apiEndpoint jest pusty -> generate() zwraca 4 przykładowe
+// wzory z katalogu samples/. Podgląd na skórze i szablon działają w pełni
+// także w trybie demo (na przykładowych wzorach lub wgranych przez użytkownika).
+// Po wdrożeniu Workera wystarczy wpisać jego URL w CONFIG.apiEndpoint.
+
+const TattooGen = (() => {
+  const CONFIG = {
+    // URL wdrożonego Workera, np.:
+    // 'https://tattoo-gen-proxy.twoja-subdomena.workers.dev/generate'
+    // Puste = tryb demo (bez generowania, przykładowe wzory).
+    apiEndpoint: 'https://tattoo-gen-proxy.mxtaiconic60.workers.dev/generate',
+    // Domyślny provider: 'cloudflare' (FLUX.1 schnell, darmowy, komercyjnie OK).
+    // Alternatywy: 'nvidia' (FLUX.1-dev — UWAGA licencja non-commercial, patrz DEPLOY.md),
+    // 'fal' (pay-as-you-go, Nano Banana / wideo).
+    provider: 'cloudflare',
+    demoSamples: [
+      'samples/blazen-szkielet.webp',
+      'samples/meduza-flat.webp',
+      'samples/cleo-sylwetka.webp',
+      'samples/dripping-blackwork-1.png',
+    ],
+  };
+
+  // Presety stylów — fragment promptu po angielsku (modele rozumieją EN najlepiej).
+  // 'dripping' pochodzi z karty stylu ~/workspace/tattoo-tool/styles/blackwork-dripping-gothic.md
+  const STYLES = {
+    blackwork: { label: 'Blackwork', prompt: 'bold blackwork tattoo flash, solid black fills, thin white negative-space lines for internal detail' },
+    oldschool: { label: 'Old school', prompt: 'American traditional old school tattoo flash, bold black outlines, limited black and red palette' },
+    linework:  { label: 'Linework / fine line', prompt: 'fine line tattoo design, thin precise black lines, minimal, elegant' },
+    dotwork:   { label: 'Dotwork', prompt: 'dotwork tattoo design, stippled black dots shading, no grey wash' },
+    dripping:  { label: 'Dripping gothic', prompt: 'bold blackwork tattoo flash, solid black silhouette fills, thin white negative-space lines for internal detail, long black ink drips hanging from the bottom of the motif, one tiny red accent only in the eyes, flat design, no grey shading, no gradients, gothic dark motifs' },
+    y2k:       { label: 'Y2K', prompt: 'Y2K tattoo flash, bold black outlines, chrome details, playful' },
+  };
+
+  // To jest kluczowe dla szablonu: szarości i gradienty rozpadają się przy progu.
+  const STENCIL_SUFFIX = 'Clean black line art on pure white background, bold clear outlines, no shading, no grey wash, no gradients, no colour, no text, no watermark, single design centred, high contrast, stencil-ready tattoo flash design.';
+
+  function buildPrompt(idea, styleKey, placement) {
+    const ideaTxt = (idea || '').trim() || 'swallow with anchor';
+    const style = STYLES[styleKey] || STYLES.blackwork;
+    return 'Tattoo flash design: ' + ideaTxt + ', ' + style.prompt +
+      ', for ' + (placement || 'forearm') + '. ' + STENCIL_SUFFIX;
+  }
+
+  function isDemo() { return !CONFIG.apiEndpoint; }
+
+  // Zwraca: [{src, label, demo, prompt}] — 4 warianty.
+  async function generate({ idea, style, placement }) {
+    const prompt = buildPrompt(idea, style, placement);
+    if (isDemo()) return demoGenerate(prompt);
+    const res = await fetch(CONFIG.apiEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ provider: CONFIG.provider, prompt, count: 4 }),
+    });
+    if (!res.ok) throw new Error('Błąd API: HTTP ' + res.status);
+    const data = await res.json();
+    if (!data.images || !data.images.length) throw new Error('API nie zwróciło obrazów.');
+    return data.images.map((src, i) => ({ src, label: 'Wariant ' + (i + 1), demo: false, prompt }));
+  }
+
+  // Tryb demo: 4 przykładowe wzory (w losowej kolejności).
+  function demoGenerate(prompt) {
+    const arr = CONFIG.demoSamples.slice().sort(() => Math.random() - 0.5);
+    return Promise.resolve(arr.map((src, i) => ({
+      src, label: 'Wariant ' + (i + 1) + ' (demo)', demo: true, prompt,
+    })));
+  }
+
+  return { CONFIG, STYLES, buildPrompt, generate, isDemo };
+})();
+
+if (typeof module !== 'undefined' && module.exports) module.exports = TattooGen;
