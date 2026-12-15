@@ -73,7 +73,7 @@
 <p class="sub">Wymyśl wzór → zobacz go na swojej skórze → pobierz szablon do druku. Projektuję i dopasowuję wzory pod Ciebie.</p>
 <p>
   <span id="modeBadge" class="badge demo">TRYB DEMO — przykładowe wzory</span>
-  <span id="freeBadge" class="badge free">🎁 Pierwszy podgląd za darmo</span>
+  <span id="freeBadge" class="badge free">🎁 Do 3 generacji gratis — przez ograniczony czas</span>
 </p>
 
 <div class="steps">
@@ -186,10 +186,10 @@
 
 <!-- ============ CTA ============ -->
 <div class="cta">
-  <div class="big">Pierwszy podgląd za darmo 🎁</div>
+  <div class="big">Do 3 generacji gratis 🎁 <span style="font-size:.55em;opacity:.85">przez ograniczony czas</span></div>
   <p style="margin:6px 0">Podoba Ci się wzór? Finalną wersję projektuję i dopasowuję pod Ciebie i Twoje miejsce na ciele — z wizualizacją na skórze przed wykonaniem.</p>
   <p style="margin:6px 0"><b>Napisz WZÓR w DM</b> → <a href="https://www.instagram.com/_ai_conic/" target="_blank" rel="noopener">@_ai_conic</a> na Instagramie</p>
-  <p class="small" id="freeStatus">Darmowy podgląd: dostępny — wygeneruj wzór i pobierz podgląd.</p>
+  <p class="small" id="freeStatus">Darmowe generacje: 3 z 3 — wygeneruj wzór i pobierz podgląd.</p>
 </div>
 
 <p id="selftest-output"></p>
@@ -475,19 +475,30 @@ $('printBtn').onclick = () => {
   $('printArea').style.display = 'block'; window.print(); $('printArea').style.display = 'none';
 };
 
-// ---------- darmowy podgląd (magnes, nie twarda blokada) ----------
+// ---------- darmowe generacje (magnes, nie twarda blokada) ----------
+// Przez ograniczony czas: do 3 darmowych generacji na przeglądarkę.
+const FREE_LIMIT = 3;
+function freeUsedCount() {
+  try {
+    const n = parseInt(localStorage.getItem('inkvision_free_count'), 10);
+    if (!isNaN(n)) return n;
+    // migracja ze starej flagi „pierwszy podgląd wykorzystany"
+    return localStorage.getItem('inkvision_free_used') === '1' ? 1 : 0;
+  } catch (e) { return 0; }
+}
 function markFreeUsed() {
-  try { localStorage.setItem('inkvision_free_used', '1'); } catch (e) {}
+  try { localStorage.setItem('inkvision_free_count', String(freeUsedCount() + 1)); } catch (e) {}
   refreshFreeBadge();
 }
 function refreshFreeBadge() {
-  let used = false;
-  try { used = localStorage.getItem('inkvision_free_used') === '1'; } catch (e) {}
-  $('freeBadge').className = 'badge ' + (used ? 'used' : 'free');
-  $('freeBadge').textContent = used ? 'Darmowy podgląd wykorzystany' : '🎁 Pierwszy podgląd za darmo';
-  $('freeStatus').textContent = used
-    ? 'Darmowy podgląd wykorzystany — kolejne wzory i finalne dopracowanie: napisz WZÓR w DM.'
-    : 'Darmowy podgląd: dostępny — wygeneruj wzór i pobierz podgląd.';
+  const left = Math.max(0, FREE_LIMIT - freeUsedCount());
+  $('freeBadge').className = 'badge ' + (left > 0 ? 'free' : 'used');
+  $('freeBadge').textContent = left > 0
+    ? '🎁 Do 3 generacji gratis — przez ograniczony czas (zostało: ' + left + ')'
+    : 'Darmowe generacje wykorzystane';
+  $('freeStatus').textContent = left > 0
+    ? 'Darmowe generacje: ' + left + ' z ' + FREE_LIMIT + ' — wygeneruj wzór i pobierz podgląd.'
+    : 'Darmowe generacje wykorzystane — kolejne wzory i finalne dopracowanie: napisz WZÓR w DM.';
 }
 
 // ---------- start ----------
