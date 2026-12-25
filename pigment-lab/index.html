@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Pigment Lab — demo do testów. Receptury mieszania pigmentów Tattoo i PMU w kroplach, z pigmentów z Twojej półki." />
+<link rel="icon" href="data:," />
+<title>Pigment Lab — DEMO do testów</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f6f1e7; --surface:#fffdf8; --surface-2:#ece4d3; --card:#fffdf8;
+  --text:#26241f; --dim:#71685a; --border:#ddd2bd;
+  --gold:#a8842c; --on-accent:#fffdf8;
+  --ink:#26241f; --on-ink:#f6f1e7;
+  --mode:#147a74;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1d1b17; --surface:#29261f; --surface-2:#353026; --card:#f6f1e7;
+    --text:#f0e9da; --dim:#b3a78f; --border:#453d2d;
+    --gold:#c39a3d; --on-accent:#211d14;
+    --ink:#f0e9da; --on-ink:#26241f;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+input,select,textarea{font-family:inherit;color:var(--text)}
+button:disabled{opacity:.45;cursor:default}
+main{max-width:64rem;margin:0 auto;padding:1rem 1rem 2rem}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.mono{font-family:var(--mono)}
+.gold{color:var(--gold)}
+.dim{color:var(--dim)}
+.small{font-size:.875rem}.xs{font-size:.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border-radius:.6rem;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);padding:.8rem 1.1rem;font-size:1rem;font-weight:500;text-decoration:none}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--on-accent);font-weight:600}
+.btn-ink{background:var(--ink);border-color:var(--ink);color:var(--on-ink);font-weight:600}
+.btn:active{transform:translateY(1px)}
+.input{width:100%;border-radius:.6rem;border:1px solid var(--border);background:var(--surface);
+  padding:.7rem .8rem;font-size:1rem;min-height:48px}
+textarea.input{min-height:0}
+.label{display:block;margin-bottom:.3rem;font-size:.875rem;font-weight:500}
+.hexinput{width:6.2rem;border-radius:.5rem;border:1px solid var(--border);background:var(--surface);
+  padding:.45rem .5rem;font-family:var(--mono);font-size:.875rem;min-height:44px;text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:1rem}
+.labcard{background:var(--card);border:1px solid var(--border);border-radius:1rem;color:#26241f}
+input[type=color].swatch{-webkit-appearance:none;appearance:none;border:none;padding:0;background:none;cursor:pointer;min-height:44px}
+input[type=color].swatch::-webkit-color-swatch-wrapper{padding:0}
+input[type=color].swatch::-webkit-color-swatch{border:1px solid rgb(0 0 0/.28);border-radius:10px}
+input[type=color].swatch::-moz-color-swatch{border:1px solid rgb(0 0 0/.28);border-radius:10px}
+input[type=range].lab-range{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;outline-offset:4px}
+input[type=range].lab-range::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:#ddd2bd}
+input[type=range].lab-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;margin-top:-14px;
+  border-radius:999px;background:#fffdf8;border:3px solid #26241f;cursor:pointer}
+input[type=range].lab-range::-moz-range-track{height:6px;border-radius:999px;background:#ddd2bd}
+input[type=range].lab-range::-moz-range-thumb{width:28px;height:28px;border-radius:999px;background:#fffdf8;border:3px solid #26241f;cursor:pointer}
+input[type=checkbox].big{width:26px;height:26px;accent-color:#a8842c;flex-shrink:0}
+.demo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;background:var(--ink);color:var(--on-ink);
+  border-radius:.8rem;padding:.65rem 1rem;margin-top:.8rem}
+.demo-badge{font-family:var(--mono);font-weight:700;letter-spacing:.2em;background:var(--gold);color:var(--on-accent);
+  border-radius:.4rem;padding:.25rem .6rem;font-size:.8rem}
+nav.screens{margin-top:1rem}
+nav.screens ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+@media(min-width:640px){nav.screens ol{grid-template-columns:repeat(6,1fr)}}
+nav.screens button{width:100%;border-radius:.6rem;border:1px solid var(--border);background:var(--surface);
+  color:var(--dim);padding:.65rem .3rem;font-size:.92rem;font-weight:500;min-height:52px}
+nav.screens button[aria-current=step]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+nav.screens .num{font-family:var(--mono);font-size:.75rem;color:var(--gold);margin-right:.3rem}
+.notice{margin-top:.8rem;border:1px solid var(--border);background:var(--surface);border-radius:.6rem;padding:.7rem 1rem;font-size:.92rem}
+.mode-grid{display:grid;gap:1rem;margin-top:1.5rem}
+@media(min-width:640px){.mode-grid{grid-template-columns:1fr 1fr}}
+.strip{display:flex;height:3rem;overflow:hidden;border-radius:.6rem;border:1px solid var(--border);background:var(--card);padding:4px;margin-top:1rem}
+.strip>div{flex:1}.strip>div:first-child{border-radius:.4rem 0 0 .4rem}.strip>div:last-child{border-radius:0 .4rem .4rem 0}
+.feat{display:grid;gap:1.2rem;margin-top:2rem}
+@media(min-width:640px){.feat{grid-template-columns:repeat(3,1fr)}}
+.feat>div{border-top:2px solid var(--ink);padding-top:.8rem}
+.beta{margin-top:2rem;background:var(--ink);color:var(--on-ink);border-radius:1rem;padding:1.3rem}
+.beta .eyebrow{color:var(--gold)}
+.beta form{display:grid;gap:.5rem;margin-top:1rem}
+@media(min-width:760px){.beta form{grid-template-columns:1fr 1.4fr auto auto}}
+.beta .input{background:var(--surface)}
+.seg{display:inline-flex;overflow:hidden;border-radius:.6rem;border:1px solid var(--border)}
+.seg button{border:none;padding:.7rem 1.2rem;font-weight:600;font-size:.95rem;min-height:52px;background:var(--surface);color:var(--dim)}
+.duo{position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:.8rem}
+.duo .half{position:relative;min-height:10rem}
+@media(min-width:640px){.duo .half{min-height:13rem}}
+.duo .tag{position:absolute;top:.7rem;left:.8rem;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.duo .hex{position:absolute;bottom:.7rem;left:.8rem;font-family:var(--mono);font-size:.9rem;font-weight:600}
+.duo .drops{position:absolute;bottom:.7rem;right:.8rem;font-family:var(--mono);font-size:.9rem}
+.delta-pill{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card);
+  border:1px solid var(--border);border-radius:999px;padding:.35rem .9rem;box-shadow:0 1px 4px rgb(0 0 0/.15);white-space:nowrap}
+.delta-pill b{font-family:var(--serif);font-size:1.15rem;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);padding:.45rem .9rem .45rem .45rem;font-size:.92rem;font-weight:500;min-height:48px}
+.chip .dot{width:26px;height:26px;border-radius:999px;border:1px solid rgb(0 0 0/.2)}
+.sharebar{display:flex;height:1rem;overflow:hidden;border-radius:999px;border:1px solid var(--border);background:var(--card);margin-top:1rem}
+.shelf{list-style:none;margin:.5rem 0 0;padding:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.shelf li{padding:.8rem 0;border-bottom:1px solid var(--border)}
+.shelf li:last-child{border-bottom:none}
+.shelf li.off{opacity:.55}
+.pig-row{display:flex;align-items:flex-start;gap:.7rem}
+.pig-main{flex:1;min-width:0}
+@media(max-width:560px){
+  .pig-row{flex-wrap:wrap}
+  .pig-main{flex:1 1 calc(100% - 4.4rem)}
+  .stepper{margin-left:auto}
+}
+.pig-sub{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.45rem}
+.pig-sub select{border-radius:.5rem;border:1px solid var(--border);background:var(--surface);padding:.45rem .5rem;font-size:.92rem;min-height:44px}
+.checkline{display:inline-flex;align-items:center;gap:.45rem;font-size:.95rem;font-weight:500;cursor:pointer;min-height:44px;padding:.2rem .3rem}
+.stepper{display:flex;align-items:center;gap:.3rem;flex-shrink:0}
+.stepper button{width:52px;height:56px;border-radius:.6rem;font-size:1.5rem;font-weight:600;line-height:1}
+.stepper .minus{border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.stepper .plus{border:1px solid var(--ink);background:var(--ink);color:var(--on-ink)}
+.stepper input{width:3.6rem;height:56px;border-radius:.6rem;border:1px solid var(--border);background:var(--surface);
+  text-align:center;font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--gold)}
+.pig-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.2rem}
+.linkbtn{background:none;border:none;color:var(--dim);text-decoration:underline;text-underline-offset:3px;
+  font-size:.92rem;padding:.6rem .4rem;min-height:44px}
+.recipe-lines{list-style:none;margin:0;padding:0}
+.recipe-lines li{display:flex;align-items:center;gap:1rem;padding:.75rem 0;border-bottom:1px solid #ece4d3}
+.recipe-lines li:last-child{border-bottom:none}
+.form-grid{display:grid;gap:.8rem;margin-top:.8rem}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .wide{grid-column:span 2}}
+.fitz{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.fitz button{width:60px;height:60px;border-radius:.8rem;border:1px solid var(--border);
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:.3rem;font-family:var(--mono);font-size:.78rem;font-weight:600}
+.pillrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.pill{border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--dim);
+  padding:.65rem 1.15rem;font-weight:500;font-size:.98rem;min-height:52px;text-transform:capitalize}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.steps{list-style:none;margin:1.5rem 0 0;padding:0}
+.steps li{display:flex;gap:1rem}
+.steps .rail{display:flex;flex-direction:column;align-items:center}
+.steps .ball{width:44px;height:44px;border-radius:999px;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:1.15rem;font-weight:600;flex-shrink:0}
+.steps .line{width:1px;flex:1;background:var(--border)}
+.steps .body{padding-bottom:1.5rem}
+.saved-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+@media(min-width:640px){.saved-grid{grid-template-columns:1fr 1fr}}
+.tagchip{display:inline-block;border-radius:999px;padding:.15rem .6rem;font-family:var(--mono);font-size:.7rem;font-weight:600}
+.tagchip.plain{border:1px solid var(--border);font-weight:400}
+.tagchip.healed{border:1px solid var(--gold);color:var(--gold)}
+.prevnext{display:flex;align-items:center;justify-content:space-between;gap:.8rem;border-top:1px solid var(--border);
+  margin-top:2.5rem;padding-top:1rem}
+.flexrow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.mt{margin-top:1rem}.mt2{margin-top:2rem}
+.err{font-size:.92rem;font-weight:600;margin-top:.6rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:active{transform:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+/* ============ color math (jak w oryginale) ============ */
+function hexToRgb(hex){var n=parseInt(hex.slice(1),16);return{r:(n>>16)&255,g:(n>>8)&255,b:n&255};}
+function rgbToHex(c){function p(v){return Math.round(Math.min(255,Math.max(0,v))).toString(16).padStart(2,"0");}
+  return "#"+p(c.r)+p(c.g)+p(c.b);}
+function isHex(v){return /^#[0-9a-fA-F]{6}$/.test(v);}
+function clamp255(v){return Math.min(255,Math.max(0,v));}
+/* Mieszanie subtraktywne: jednoparametrowy Kubelka–Munk na kanał. */
+function mixPigments(pigments){
+  var total=pigments.reduce(function(s,p){return s+p.drops;},0);
+  if(total<=0)return null;
+  var out={r:0,g:0,b:0},channels=["r","g","b"];
+  for(var ci=0;ci<3;ci++){var ch=channels[ci],ks=0;
+    for(var i=0;i<pigments.length;i++){var p=pigments[i];if(p.drops<=0)continue;
+      var refl=Math.min(0.995,Math.max(0.005,hexToRgb(p.color)[ch]/255));
+      ks+=(p.drops/total)*((1-refl)*(1-refl)/(2*refl));}
+    out[ch]=(1+ks-Math.sqrt(ks*ks+2*ks))*255;}
+  return rgbToHex(out);
+}
+function toLab(hex){
+  var c=hexToRgb(hex);
+  function lin(v){var x=v/255;return x<=0.04045?x/12.92:Math.pow((x+0.055)/1.055,2.4);}
+  var lr=lin(c.r),lg=lin(c.g),lb=lin(c.b);
+  var x=(lr*0.4124+lg*0.3576+lb*0.1805)/0.95047;
+  var y=lr*0.2126+lg*0.7152+lb*0.0722;
+  var z=(lr*0.0193+lg*0.1192+lb*0.9505)/1.08883;
+  function f(t){return t>0.008856?Math.cbrt(t):7.787*t+16/116;}
+  var fx=f(x),fy=f(y),fz=f(z);
+  return [116*fy-16,500*(fx-fy),200*(fy-fz)];
+}
+/* CIEDE2000 */
+function deltaE2000(hexA,hexB){
+  var A=toLab(hexA),B=toLab(hexB),rad=Math.PI/180;
+  var c1=Math.hypot(A[1],A[2]),c2=Math.hypot(B[1],B[2]),cAvg=(c1+c2)/2;
+  var g=0.5*(1-Math.sqrt(Math.pow(cAvg,7)/(Math.pow(cAvg,7)+Math.pow(25,7))));
+  var a1p=A[1]*(1+g),a2p=B[1]*(1+g);
+  var c1p=Math.hypot(a1p,A[2]),c2p=Math.hypot(a2p,B[2]);
+  function hue(ap,b){if(ap===0&&b===0)return 0;var h=Math.atan2(b,ap)/rad;return h>=0?h:h+360;}
+  var h1p=hue(a1p,A[2]),h2p=hue(a2p,B[2]);
+  var dLp=B[0]-A[0],dCp=c2p-c1p,dhp=0;
+  if(c1p*c2p!==0){dhp=h2p-h1p;if(dhp>180)dhp-=360;else if(dhp<-180)dhp+=360;}
+  var dHp=2*Math.sqrt(c1p*c2p)*Math.sin(dhp/2*rad);
+  var lAvg=(A[0]+B[0])/2,cpAvg=(c1p+c2p)/2,hpAvg=h1p+h2p;
+  if(c1p*c2p!==0){hpAvg=Math.abs(h1p-h2p)>180?(h1p+h2p+(h1p+h2p<360?360:-360))/2:(h1p+h2p)/2;}
+  var t=1-0.17*Math.cos((hpAvg-30)*rad)+0.24*Math.cos(2*hpAvg*rad)+0.32*Math.cos((3*hpAvg+6)*rad)-0.2*Math.cos((4*hpAvg-63)*rad);
+  var dTheta=30*Math.exp(-Math.pow((hpAvg-275)/25,2));
+  var rc=2*Math.sqrt(Math.pow(cpAvg,7)/(Math.pow(cpAvg,7)+Math.pow(25,7)));
+  var sl=1+(0.015*Math.pow(lAvg-50,2))/Math.sqrt(20+Math.pow(lAvg-50,2));
+  var sc=1+0.045*cpAvg,sh=1+0.015*cpAvg*t;
+  var rt=-Math.sin(2*dTheta*rad)*rc;
+  return Math.sqrt(Math.pow(dLp/sl,2)+Math.pow(dCp/sc,2)+Math.pow(dHp/sh,2)+rt*(dCp/sc)*(dHp/sh));
+}
+function deltaText(d){
+  if(d<1)return "praktycznie ten sam kolor na ekranie";
+  if(d<2.5)return "bardzo blisko — różnica ledwo widoczna";
+  if(d<5)return "blisko, wprawne oko zauważy różnicę";
+  if(d<10)return "zauważalnie inny odcień";
+  return "daleko od celu — z tej półki trudno trafić";
+}
+/* Solver: proporcje kropli (suma = total) blisko celu, deterministyczny annealing. */
+function suggestDrops(pigments,target,total){
+  var n=pigments.length;
+  if(n===0)return[]; if(n===1)return[total];
+  var drops=pigments.map(function(_,i){return Math.floor(total/n)+(i<total%n?1:0);});
+  function score(d){
+    var mixed=mixPigments(pigments.map(function(p,i){return{color:p.color,drops:d[i]||0};}));
+    return mixed?deltaE2000(mixed,target):Infinity;
+  }
+  var best=score(drops),seed=42;
+  function rand(){seed|=0;seed=(seed+0x6d2b79f5)|0;
+    var t=Math.imul(seed^(seed>>>15),1|seed);
+    t=(t+Math.imul(t^(t>>>7),61|t))^t;
+    return((t^(t>>>14))>>>0)/4294967296;}
+  for(var iter=0;iter<20000;iter++){
+    var temp=2*(1-iter/20000)+0.02;
+    var donor=Math.floor(rand()*n),recipient=Math.floor(rand()*n);
+    if(donor===recipient||(drops[donor]||0)<=0)continue;
+    var amount=(rand()<0.15&&(drops[donor]||0)>=2)?2:1;
+    drops[donor]-=amount;drops[recipient]+=amount;
+    var next=score(drops);
+    if(next<=best||rand()<Math.exp((best-next)/temp)){best=next;}
+    else{drops[donor]+=amount;drops[recipient]-=amount;}
+  }
+  return drops;
+}
+function textOn(hex){var c=hexToRgb(hex);
+  return (0.2126*c.r+0.7152*c.g+0.0722*c.b)/255>0.55?"#26241f":"#f6f1e7";}
+function blend(aHex,bHex,alphaA){var a=hexToRgb(aHex),b=hexToRgb(bHex);
+  return rgbToHex({r:a.r*alphaA+b.r*(1-alphaA),g:a.g*alphaA+b.g*(1-alphaA),b:a.b*alphaA+b.b*(1-alphaA)});}
+/* ============ model skóry ============ */
+var FITZPATRICK=["#f3ddc8","#ecc39f","#dda678","#c08354","#96603a","#66402a"];
+var FITZ_LABELS=["I","II","III","IV","V","VI"];
+function skinColor(tone,undertone){
+  var base=hexToRgb(FITZPATRICK[tone-1]||FITZPATRICK[1]);
+  var shift={"ciepły":{r:9,g:2,b:-9},"chłodny":{r:5,g:-2,b:9},"oliwkowy":{r:-3,g:7,b:-7},"neutralny":{r:0,g:0,b:0}}[undertone];
+  return rgbToHex({r:clamp255(base.r+shift.r),g:clamp255(base.g+shift.g),b:clamp255(base.b+shift.b)});
+}
+function onSkin(result,skin,healedT){
+  var fresh=blend(result,skin,0.88);
+  var c=hexToRgb(result),grey=0.299*c.r+0.587*c.g+0.114*c.b;
+  var healedBase=rgbToHex({
+    r:clamp255((c.r+(grey-c.r)*0.2)*0.96+14),
+    g:clamp255(c.g+(grey-c.g)*0.2+12),
+    b:clamp255((c.b+(grey-c.b)*0.2)*1.05+14)});
+  var healed=blend(healedBase,skin,0.62);
+  return blend(healed,fresh,healedT);
+}
+/* ============ dane katalogowe (przykładowe, do podmiany) ============ */
+var nextKey=1;
+function pigment(name,color,role,drops){
+  return{key:nextKey++,name:name,color:color,role:role||"baza",drops:drops||0,onShelf:true};}
+var MODE_META={
+  tattoo:{label:"Tattoo",color:"#147a74",tagline:"Kolor ze wzoru, krople do kubeczka",
+    description:"Dobierasz proporcje z tuszów, które faktycznie masz. Receptura zapisana przy projekcie wraca z klientem na drugą sesję.",
+    projectLabel:"Projekt / klient",projectPlaceholder:"np. rękaw — sesja 2, Marek",
+    sessions:["Sesja 1","Sesja 2","Sesja 3","Poprawka"],defaultTarget:"#7a3b2e"},
+  pmu:{label:"PMU",color:"#b06a55",tagline:"Brwi i usta, podton i neutralizacja",
+    description:"Baza, korektor, modyfikator i rozcieńczalnik osobno. Podton skóry, partia pigmentu i notatka po wygojeniu w jednej karcie klientki.",
+    projectLabel:"Klientka / zabieg",projectPlaceholder:"np. Anna K. — brwi pudrowe",
+    sessions:["Zabieg","Dopigmentowanie","Korekta","Odświeżenie"],defaultTarget:"#6f4f3a"}
+};
+function starterState(mode){
+  var base=mode==="tattoo"?[
+    pigment("Czerń","#17171c"),pigment("Biel","#f5f2ea"),pigment("Czerwień","#c1271b"),
+    pigment("Żółć","#e8b71c"),pigment("Błękit","#1d5fae"),pigment("Zieleń","#1e7a4f"),
+    pigment("Fiolet","#6d2a63"),pigment("Brąz","#6b3f2a"),
+    pigment("Rozcieńczalnik","#efe9dc","rozcieńczalnik")
+  ]:[
+    pigment("Brąz ciepły","#6f4a33"),pigment("Brąz chłodny","#5c4638"),pigment("Taupe","#8a7a68"),
+    pigment("Czerń brązowa","#3a2c24"),pigment("Korektor pomarańczowy","#c96a2e","korektor"),
+    pigment("Modyfikator żółty","#d9a441","modyfikator"),pigment("Róż ust","#b75a63"),
+    pigment("Czerwień ust","#9e3548"),pigment("Rozcieńczalnik","#efe6da","rozcieńczalnik")
+  ];
+  var target=MODE_META[mode].defaultTarget;
+  var drops=suggestDrops(base,target,16);
+  base.forEach(function(p,i){p.drops=drops[i]||0;});
+  return{target:target,pigments:base};
+}
+var PRESETS={
+  tattoo:[{group:"Popularne cele",items:[
+    {name:"Brąz cieni",color:"#7a3b2e"},{name:"Zieleń butelkowa",color:"#1f4d3a"},
+    {name:"Musztarda",color:"#c9971c"},{name:"Fiolet",color:"#4b2a63"},
+    {name:"Róż pudrowy",color:"#c98a94"},{name:"Turkus",color:"#1d7a7a"},
+    {name:"Czerwień ceglana",color:"#a63a2a"},{name:"Szary niebieski",color:"#5a6b7a"}]}],
+  pmu:[{group:"Brwi",items:[
+    {name:"Jasny brąz",color:"#8a6a52"},{name:"Średni brąz",color:"#6f4f3a"},
+    {name:"Ciemny brąz",color:"#4a3428"},{name:"Taupe",color:"#7d6f61"},
+    {name:"Grafitowy brąz",color:"#55483f"}]},
+   {group:"Usta",items:[
+    {name:"Nude róż",color:"#b76e6a"},{name:"Róż herbaciany",color:"#c07a72"},
+    {name:"Malina",color:"#a13d52"},{name:"Koral",color:"#c96a55"},
+    {name:"Śliwka",color:"#7d4356"}]}]
+};
+var SCREENS=["Start","Mikser","Receptura","Skóra","Wygojenie","Zapisane"];
+var ROLES=["baza","korektor","modyfikator","rozcieńczalnik"];
+var UNDERTONES=["chłodny","neutralny","ciepły","oliwkowy"];
+/* ============ stan + zapis lokalny (demo: bez serwera) ============ */
+var LS_RECIPES="pigmentlab_demo_recipes_v1";
+var LS_BETA="pigmentlab_demo_beta_v1";
+function loadJSON(key,fallback){
+  try{var raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback;}
+  catch(e){return fallback;}
+}
+function saveJSON(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));return true;}
+  catch(e){return false;}
+}
+var S={
+  mode:"tattoo",screen:0,
+  states:{tattoo:starterState("tattoo"),pmu:starterState("pmu")},
+  cap:16,skinTone:2,undertone:"neutralny",healedPct:0,
+  projectName:"",recipeName:"",session:"",batch:"",notes:"",healedNote:"",
+  healed:false,editingId:null,
+  notice:"",formError:"",confirmDeleteId:null,libraryFilter:"wszystkie",
+  betaName:"",betaEmail:"",betaMode:"oba",betaDone:"",betaError:"",
+  photoUrl:null,
+  recipes:loadJSON(LS_RECIPES,[])
+};
+function meta(){return MODE_META[S.mode];}
+function cur(){return S.states[S.mode];}
+function totalDrops(){return cur().pigments.reduce(function(s,p){return s+p.drops;},0);}
+function resultColor(){return mixPigments(cur().pigments);}
+function deltaNow(){var r=resultColor();return r?deltaE2000(r,cur().target):null;}
+function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function findPigment(key){return cur().pigments.filter(function(p){return p.key===key;})[0];}
+
+function goScreen(next){S.screen=next;render();window.scrollTo({top:0});}
+function chooseMode(next){
+  S.mode=next;S.session="";
+  S.notice=next==="tattoo"?"Tryb Tattoo: tusze, kubeczki i sesje."
+    :"Tryb PMU: brwi i usta, korektory, podton i partie pigmentu.";
+}
+function applySuggestion(){
+  var shelf=cur().pigments.filter(function(p){return p.onShelf;});
+  if(shelf.length===0){
+    S.notice="Zaznacz co najmniej jeden pigment jako „na półce”, żeby dobrać proporcje.";
+    render();return;
+  }
+  var drops=suggestDrops(shelf,cur().target,S.cap);
+  var byKey={};shelf.forEach(function(p,i){byKey[p.key]=drops[i]||0;});
+  cur().pigments.forEach(function(p){p.drops=byKey[p.key]||0;});
+  S.notice="Dobrano proporcje na kubeczek "+S.cap+" kropli, tylko z pigmentów na półce. Punkt startowy — sprawdź na próbce.";
+  render();
+}
+function recipeText(){
+  var r=resultColor(),d=deltaNow(),tot=totalDrops();
+  var lines=[
+    "PIGMENT LAB — receptura ("+meta().label+")",
+    S.projectName.trim()?"Projekt: "+S.projectName.trim():null,
+    S.recipeName.trim()?"Nazwa: "+S.recipeName.trim():null,
+    S.session?"Etap: "+S.session:null,
+    S.batch.trim()?"Partia: "+S.batch.trim():null,
+    "Cel: "+cur().target.toUpperCase()+"  Wynik: "+(r?r.toUpperCase():"—")+
+      (d!=null?"  ΔE "+d.toFixed(1)+" ("+deltaText(d)+")":""),
+    "Skóra: Fitzpatrick "+(FITZ_LABELS[S.skinTone-1]||S.skinTone)+", podton "+S.undertone,
+    ""
+  ];
+  cur().pigments.filter(function(p){return p.drops>0;}).forEach(function(p){
+    lines.push(p.name+" ("+p.role+") — "+p.drops+" kr. · "+
+      (tot?Math.round(p.drops/tot*100):0)+"%");
+  });
+  lines.push("");
+  lines.push("Razem: "+tot+" kropli. Punkt startowy do testu — bez gwarancji koloru po wygojeniu.");
+  return lines.filter(function(l){return l!=null;}).join("\n");
+}
+function copyRecipe(){
+  var done=function(ok){
+    S.notice=ok?"Skopiowano recepturę — wklej ją do karty klienta albo wiadomości."
+      :"Nie udało się skopiować automatycznie. Zaznacz tekst receptury ręcznie.";
+    render();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(recipeText()).then(function(){done(true);},function(){done(false);});
+  }else{
+    var ta=document.createElement("textarea");ta.value=recipeText();
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+    document.body.removeChild(ta);done(ok);
+  }
+}
+function persistRecipes(){return saveJSON(LS_RECIPES,S.recipes);}
+function trySave(asNew){
+  if(!S.projectName.trim()){
+    S.formError=S.mode==="pmu"
+      ?"Podaj klientkę albo zabieg — receptura zapisuje się w jej karcie."
+      :"Podaj nazwę projektu albo klienta — receptura zapisuje się przy projekcie.";
+    goScreen(2);return;
+  }
+  if(cur().pigments.some(function(p){return !p.name.trim();})){
+    S.formError="Każdy pigment na półce musi mieć nazwę.";goScreen(1);return;
+  }
+  if(totalDrops()<=0){
+    S.formError="Dodaj co najmniej jedną kroplę, żeby było co zapisać.";goScreen(1);return;
+  }
+  S.formError="";
+  var now=Date.now();
+  var rec={
+    id:(!asNew&&S.editingId!=null)?S.editingId:now,
+    mode:S.mode,projectName:S.projectName.trim(),recipeName:S.recipeName.trim(),
+    session:S.session,batch:S.batch.trim(),skinTone:S.skinTone,undertone:S.undertone,
+    targetColor:cur().target,resultColor:resultColor()||cur().target,
+    ingredients:cur().pigments.map(function(p){
+      return{name:p.name.trim(),color:p.color,drops:p.drops,role:p.role};}),
+    notes:S.notes.trim(),healedNote:S.healedNote.trim(),healed:S.healed,
+    createdAt:now,updatedAt:now
+  };
+  var idx=-1;
+  S.recipes.forEach(function(r,i){if(r.id===rec.id)idx=i;});
+  if(idx>=0){rec.createdAt=S.recipes[idx].createdAt;S.recipes[idx]=rec;}
+  else S.recipes.unshift(rec);
+  S.editingId=rec.id;
+  var ok=persistRecipes();
+  S.notice=!ok?"Nie udało się zapisać w tej przeglądarce (brak miejsca albo tryb prywatny)."
+    :asNew?"Zapisano jako nową recepturę: "+rec.projectName+"."
+    :"Zapisano recepturę: "+rec.projectName+". Znajdziesz ją w zakładce Zapisane.";
+  render();
+}
+function openRecipe(id){
+  var recipe=S.recipes.filter(function(r){return r.id===id;})[0];
+  if(!recipe)return;
+  S.mode=recipe.mode;
+  S.states[recipe.mode]={
+    target:recipe.targetColor,
+    pigments:recipe.ingredients.map(function(i){return pigment(i.name,i.color,i.role,i.drops);})
+  };
+  S.projectName=recipe.projectName;S.recipeName=recipe.recipeName||"";
+  S.session=recipe.session||"";S.batch=recipe.batch||"";
+  S.notes=recipe.notes||"";S.healedNote=recipe.healedNote||"";
+  S.healed=!!recipe.healed;S.skinTone=recipe.skinTone||2;
+  S.undertone=UNDERTONES.indexOf(recipe.undertone)>=0?recipe.undertone:"neutralny";
+  S.editingId=recipe.id;S.formError="";
+  S.notice="Otwarto recepturę: "+recipe.projectName+".";
+  goScreen(1);
+}
+function deleteRecipe(id){
+  S.recipes=S.recipes.filter(function(r){return r.id!==id;});
+  persistRecipes();
+  S.confirmDeleteId=null;
+  if(S.editingId===id)S.editingId=null;
+  S.notice="Usunięto recepturę.";
+  render();
+}
+function newRecipe(){
+  S.states[S.mode]=starterState(S.mode);
+  S.projectName="";S.recipeName="";S.session="";S.batch="";
+  S.notes="";S.healedNote="";S.healed=false;S.editingId=null;S.formError="";
+  S.notice="Nowa receptura. Paleta startowa jest przykładowa — podmień ją na własne pigmenty.";
+  goScreen(1);
+}
+function joinBeta(ev){
+  ev.preventDefault();
+  var email=S.betaEmail.trim();
+  if(!email){S.betaError="Podaj adres e-mail, żebyśmy mogli dać znać o becie.";render();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    S.betaError="Ten adres e-mail wygląda na niepełny — sprawdź go i spróbuj jeszcze raz.";render();return;
+  }
+  var list=loadJSON(LS_BETA,[]);
+  var existing=list.filter(function(b){return b.email.toLowerCase()===email.toLowerCase();})[0];
+  if(existing){existing.name=S.betaName.trim();existing.mode=S.betaMode;}
+  else list.push({name:S.betaName.trim(),email:email,mode:S.betaMode,at:new Date().toISOString()});
+  saveJSON(LS_BETA,list);
+  S.betaError="";
+  S.betaDone=(existing
+    ?"Ten adres jest już na liście bety — zaktualizowaliśmy zgłoszenie."
+    :"Jesteś na liście bety. Odezwiemy się, gdy otworzymy dostęp dla pionierów.")
+    +" (Wersja testowa: zgłoszenie zapisaliśmy tylko na tym urządzeniu.)";
+  render();
+}
+function downloadBackup(){
+  var blob=new Blob([JSON.stringify(S.recipes,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="pigment-lab-receptury.json";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+/* zdjęcie: pobranie koloru celu */
+function onPhoto(input){
+  var file=input.files&&input.files[0];
+  if(!file)return;
+  if(S.photoUrl)URL.revokeObjectURL(S.photoUrl);
+  S.photoUrl=URL.createObjectURL(file);
+  S.notice="Kliknij na zdjęciu kolor, który ma być celem. Zdjęcie zostaje na tym urządzeniu.";
+  render();
+}
+function samplePhoto(img,ev){
+  var canvas=document.createElement("canvas");
+  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+  var ctx2d=canvas.getContext("2d");
+  if(!ctx2d)return;
+  ctx2d.drawImage(img,0,0);
+  var rect=img.getBoundingClientRect();
+  var x=Math.floor((ev.clientX-rect.left)/rect.width*img.naturalWidth);
+  var y=Math.floor((ev.clientY-rect.top)/rect.height*img.naturalHeight);
+  var data;
+  try{data=ctx2d.getImageData(Math.max(0,x-2),Math.max(0,y-2),5,5).data;}
+  catch(e){return;}
+  var r=0,g=0,b=0,count=data.length/4;
+  for(var i=0;i<data.length;i+=4){r+=data[i];g+=data[i+1];b+=data[i+2];}
+  var hex=rgbToHex({r:r/count,g:g/count,b:b/count});
+  cur().target=hex;
+  S.notice="Pobrano kolor ze zdjęcia: "+hex.toUpperCase()+". Dobierz teraz proporcje.";
+  render();
+}
+/* ============ render ============ */
+function eyebrow(t){return '<p class="eyebrow">'+esc(t)+"</p>";}
+function render(){
+  document.documentElement.style.setProperty("--mode",meta().color);
+  var h="";
+  h+='<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem">'
+    +'<p style="font-family:var(--serif);font-size:1.25rem;letter-spacing:.08em">PIGMENT&nbsp;LAB'
+    +'<span class="mono" style="margin-left:.6rem;font-size:.75rem;font-weight:600;letter-spacing:.18em;color:var(--gold)">DEMO</span></p>'
+    +'<p class="mono" style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)">Tattoo · PMU · receptury w kroplach</p>'
+    +"</header>";
+  h+='<div class="demo-bar"><span class="demo-badge">DEMO</span>'
+    +'<span class="small">Wersja testowa do sprawdzenia ze znajomymi. Receptury i zapis na betę trzymamy tylko na tym urządzeniu — nic nie wysyłamy na serwer.</span></div>';
+  h+='<nav class="screens" aria-label="Ekrany demo"><ol>';
+  SCREENS.forEach(function(label,i){
+    h+='<li><button type="button" '+(S.screen===i?'aria-current="step" ':"")
+      +'onclick="goScreen('+i+')"><span class="num">'+(i+1)+"</span>"+label+"</button></li>";
+  });
+  h+="</ol></nav>";
+  if(S.notice)h+='<p class="notice" role="status">'+esc(S.notice)+"</p>";
+  h+=[screenStart,screenMixer,screenRecipe,screenSkin,screenHealed,screenSaved][S.screen]();
+  h+='<div class="prevnext">'
+    +'<button type="button" class="btn" '+(S.screen===0?"disabled ":"")
+    +'onclick="goScreen('+(S.screen-1)+')">← '+(S.screen>0?SCREENS[S.screen-1]:"Start")+"</button>"
+    +'<p class="mono xs dim">ekran <span class="gold">'+(S.screen+1)+"</span> / 6 · "+meta().label+"</p>"
+    +'<button type="button" class="btn btn-gold" '+(S.screen===5?"disabled ":"")
+    +'onclick="goScreen('+(S.screen+1)+')">'+(S.screen<5?SCREENS[S.screen+1]:"Zapisane")+" →</button>"
+    +"</div>";
+  document.getElementById("app").innerHTML=h;
+}
+/* ---------- Ekran 1: Start ---------- */
+function screenStart(){
+  var h='<section aria-label="Start i wybór trybu" style="margin-top:2rem">';
+  h+=eyebrow("Laboratorium pigmentów");
+  h+='<h1 style="margin-top:.5rem;font-size:clamp(2.2rem,7vw,3.2rem);line-height:1.12">Ten sam kolor.<br>Każda sesja.</h1>';
+  h+='<p class="dim" style="margin-top:.8rem;max-width:42rem">Receptury w kroplach z pigmentów, które masz na półce — nie z katalogu, którego nie masz. Dla tatuażystów i linergistek PMU, w jednym narzędziu.</p>';
+  h+='<div class="mode-grid">';
+  ["tattoo","pmu"].forEach(function(m){
+    var mm=MODE_META[m],active=S.mode===m;
+    h+='<article class="card" style="padding:1.25rem;border-color:'+(active?mm.color:"var(--border)")
+      +";border-width:"+(active?2:1)+'px">';
+    h+='<div style="display:flex;align-items:baseline;justify-content:space-between;gap:.5rem">'
+      +'<h2 style="font-size:1.9rem;color:'+mm.color+'">'+mm.label+"</h2>"
+      +(active?'<span class="tagchip" style="background:'+mm.color+';color:#fff">wybrany</span>':"")
+      +"</div>";
+    h+='<p style="margin-top:.3rem;font-weight:500">'+esc(mm.tagline)+"</p>";
+    h+='<p class="small dim" style="margin-top:.5rem;line-height:1.55">'+esc(mm.description)+"</p>";
+    h+='<div class="strip" role="img" aria-label="Przykładowe pigmenty trybu '+mm.label+'">';
+    S.states[m].pigments.forEach(function(p){
+      h+='<div style="background:'+p.color+'"></div>';
+    });
+    h+="</div>";
+    h+='<button type="button" class="btn btn-gold" style="width:100%;margin-top:1rem;padding:1rem" '
+      +'onclick="chooseMode(\''+m+'\');goScreen(1)">Pracuj w trybie '+mm.label+"</button>";
+    h+="</article>";
+  });
+  h+="</div>";
+  h+='<div class="feat">';
+  [["01","Półka, nie katalog","Solver liczy tylko z pigmentów zaznaczonych jako „na półce”. Zero kupowania butelek pod jedną recepturę."],
+   ["02","ΔE opisane słowami","Różnica koloru w skali CIEDE2000 i od razu przetłumaczona: „bardzo blisko” albo „daleko od celu”."],
+   ["03","Pętla wygojenia","Receptura, sesja, notatka po wygojeniu i korekta na poprawkę — historia klienta w jednej karcie."]
+  ].forEach(function(item){
+    h+="<div><p style=\"font-family:var(--serif);font-size:1.5rem;color:var(--gold)\">"+item[0]+"</p>"
+      +'<h3 style="font-family:var(--sans);font-weight:600;margin-top:.3rem">'+item[1]+"</h3>"
+      +'<p class="small dim" style="margin-top:.3rem;line-height:1.55">'+item[2]+"</p></div>";
+  });
+  h+="</div>";
+  h+='<div class="beta">'+eyebrow("Beta dla pionierów");
+  h+='<h2 style="font-size:1.5rem;margin-top:.3rem">Pierwsze miejsca dla tatuażystów i linergistek</h2>';
+  h+='<p class="small" style="margin-top:.4rem;max-width:36rem;opacity:.85">W docelowej wersji zostawisz tu adres i damy znać, gdy otworzymy dostęp. W tym demo formularz zapisuje zgłoszenie wyłącznie na tym urządzeniu i nic nie wysyła — możesz bezpiecznie przetestować.</p>';
+  if(S.betaDone){
+    h+='<p role="status" style="margin-top:1rem;font-weight:500">'+esc(S.betaDone)+"</p>";
+  }else{
+    h+='<form onsubmit="joinBeta(event)">';
+    h+='<input class="input" aria-label="Imię i nazwisko lub nazwa studia" placeholder="Imię / studio" value="'
+      +esc(S.betaName)+'" oninput="S.betaName=this.value">';
+    h+='<input class="input" aria-label="Adres e-mail do bety" placeholder="adres@e-mail.pl" inputmode="email" value="'
+      +esc(S.betaEmail)+'" oninput="S.betaEmail=this.value">';
+    h+='<select class="input" aria-label="Branża do bety" onchange="S.betaMode=this.value">'
+      +'<option value="tattoo"'+(S.betaMode==="tattoo"?" selected":"")+">Tattoo</option>"
+      +'<option value="pmu"'+(S.betaMode==="pmu"?" selected":"")+">PMU</option>"
+      +'<option value="oba"'+(S.betaMode==="oba"?" selected":"")+">Tattoo i PMU</option></select>";
+    h+='<button type="submit" class="btn btn-gold" style="padding:.8rem 1.4rem">Dołącz do bety</button>';
+    h+="</form>";
+  }
+  if(S.betaError)h+='<p class="err" role="alert">'+esc(S.betaError)+"</p>";
+  h+="</div>";
+  h+='<p class="xs dim" style="margin-top:1rem;line-height:1.6">Proporcje są punktem startowym do testu na próbce. Marka pigmentu, odcień skóry i gojenie zmieniają kolor — bez gwarancji koloru po wygojeniu.</p>';
+  h+="</section>";
+  return h;
+}
+/* ---------- Ekran 2: Mikser ---------- */
+function mixerLiveHTML(){
+  var r=resultColor(),d=deltaNow(),tot=totalDrops();
+  var h='<div class="duo">';
+  h+='<div class="half" style="background:'+cur().target+";color:"+textOn(cur().target)+'">'
+    +'<span class="tag">Cel</span><span class="hex">'+cur().target.toUpperCase()+"</span></div>";
+  h+='<div class="half" style="background:'+(r||"#e7dfcf")+";color:"+(r?textOn(r):"#71685a")+'">'
+    +'<span class="tag">Wynik mieszanki</span><span class="hex">'+(r?r.toUpperCase():"brak kropli")+"</span>"
+    +'<span class="drops">'+tot+" kr.</span></div>";
+  if(d!=null)h+='<div class="delta-pill"><b>ΔE '+d.toFixed(1)+"</b></div>";
+  h+="</div>";
+  if(d!=null)h+='<p class="small" style="padding:.65rem .3rem 0;color:#4c463c">Różnica na ekranie: <strong>ΔE '
+    +d.toFixed(1)+"</strong> — "+deltaText(d)+".</p>";
+  return h;
+}
+function shareBarHTML(){
+  var tot=totalDrops();
+  if(tot<=0)return "";
+  var h='<div class="sharebar" role="img" aria-label="Udział każdego pigmentu w mieszance">';
+  cur().pigments.filter(function(p){return p.drops>0;}).forEach(function(p){
+    h+='<div style="background:'+p.color+";width:"+(p.drops/tot*100)+'%"></div>';
+  });
+  return h+"</div>";
+}
+function refreshMixerLive(){
+  var a=document.getElementById("mixer-live");if(a)a.innerHTML=mixerLiveHTML();
+  var b=document.getElementById("share-bar");if(b)b.innerHTML=shareBarHTML();
+  var tot=totalDrops();
+  cur().pigments.forEach(function(p){
+    var el=document.getElementById("share-"+p.key);
+    if(el)el.textContent=(tot>0?Math.round(p.drops/tot*100):0)+"% mieszanki";
+  });
+}
+function screenMixer(){
+  var m=meta();
+  var h='<section aria-label="Mikser pigmentów" style="margin-top:1.5rem">';
+  h+='<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem">';
+  h+='<h2 style="font-size:1.9rem">Mikser <span style="color:'+m.color+'">'+m.label+"</span></h2>";
+  h+='<div class="seg" role="group" aria-label="Przełącz tryb">';
+  ["tattoo","pmu"].forEach(function(mm){
+    h+='<button type="button" aria-pressed="'+(S.mode===mm)+'" onclick="chooseMode(\''+mm+'\');render()"'
+      +(S.mode===mm?' style="background:'+MODE_META[mm].color+';color:#fff"':"")
+      +">"+MODE_META[mm].label+"</button>";
+  });
+  h+="</div></div>";
+  h+='<div class="labcard" style="margin-top:1rem;padding:.75rem"><div id="mixer-live">'
+    +mixerLiveHTML()+"</div></div>";
+  h+='<h3 style="font-size:1.25rem;margin-top:1.8rem">Kolor docelowy</h3>';
+  h+='<div class="flexrow" style="margin-top:.7rem">';
+  h+='<input type="color" class="swatch" aria-label="Wybierz kolor docelowy" value="'+cur().target
+    +'" style="width:5rem;height:3.6rem" oninput="cur().target=this.value;refreshMixerLive();syncTargetHex()" onchange="render()">';
+  h+='<input id="target-hex" class="hexinput" aria-label="Kolor docelowy w formacie hex" spellcheck="false" value="'
+    +cur().target.toUpperCase()+'" oninput="hexInput(this,function(hex){cur().target=hex;})" onblur="render()">';
+  h+='<label class="btn" style="cursor:pointer">Pobierz ze zdjęcia'
+    +'<input type="file" accept="image/*" class="sr-only" aria-label="Wgraj zdjęcie i pobierz z niego kolor docelowy" onchange="onPhoto(this)"></label>';
+  h+="</div>";
+  if(S.photoUrl){
+    h+='<div style="margin-top:.8rem"><img src="'+S.photoUrl+'" alt="Wgrane zdjęcie — kliknij, aby pobrać kolor docelowy" '
+      +'onclick="samplePhoto(this,event)" style="max-height:18rem;width:100%;cursor:crosshair;border-radius:.8rem;border:1px solid var(--border);object-fit:contain;background:var(--card)">';
+    h+='<p class="xs dim" style="margin-top:.3rem">Kliknij miejsce na zdjęciu, z którego ma pochodzić kolor celu.</p></div>';
+  }
+  PRESETS[S.mode].forEach(function(group){
+    h+='<div style="margin-top:1rem">'+eyebrow(group.group)+'<div class="chips">';
+    group.items.forEach(function(item){
+      var active=cur().target===item.color;
+      h+='<button type="button" class="chip" aria-label="Cel: '+esc(item.name)+" "+item.color.toUpperCase()
+        +'" aria-pressed="'+active+'" onclick="cur().target=\''+item.color+'\';render()" style="border-color:'
+        +(active?m.color:"var(--border)")+";border-width:"+(active?2:1)+'px">'
+        +'<span class="dot" style="background:'+item.color+'"></span>'+esc(item.name)+"</button>";
+    });
+    h+="</div></div>";
+  });
+  h+='<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin-top:2rem">';
+  h+='<h3 style="font-size:1.25rem">Twoja półka i krople</h3>';
+  h+='<div class="flexrow" role="group" aria-label="Rozmiar kubeczka w kroplach">'
+    +'<span class="small dim">Kubeczek:</span>';
+  [10,16,25].forEach(function(size){
+    var active=S.cap===size;
+    h+='<button type="button" class="btn mono" aria-pressed="'+active+'" aria-label="Kubeczek '+size+' kropli" '
+      +'onclick="S.cap='+size+';render()" style="padding:.6rem .9rem;font-weight:600;min-height:52px;'
+      +(active?"background:var(--ink);color:var(--on-ink);border-color:var(--ink)":"color:var(--dim)")
+      +'">'+size+" kr.</button>";
+  });
+  h+="</div></div>";
+  h+='<p class="small dim" style="margin-top:.3rem">Paleta startowa jest przykładowa — zmień nazwy i kolory na pigmenty, które faktycznie masz. Solver liczy tylko z zaznaczonych „na półce”.</p>';
+  h+='<div id="share-bar">'+shareBarHTML()+"</div>";
+  h+='<ul class="shelf">';
+  cur().pigments.forEach(function(p){
+    var tot=totalDrops();
+    h+='<li class="'+(p.onShelf?"":"off")+'"><div class="pig-row">';
+    h+='<input type="color" class="swatch" aria-label="Kolor pigmentu '+esc(p.name||"bez nazwy")+'" value="'+p.color
+      +'" style="width:3.4rem;height:3.4rem;flex-shrink:0" oninput="findPigment('+p.key+').color=this.value;refreshMixerLive()" onchange="render()">';
+    h+='<div class="pig-main">';
+    h+='<input class="input" aria-label="Nazwa pigmentu" placeholder="Nazwa pigmentu, np. marka i odcień" value="'
+      +esc(p.name)+'" oninput="findPigment('+p.key+').name=this.value">';
+    h+='<div class="pig-sub">';
+    h+='<input class="hexinput" aria-label="Hex pigmentu '+esc(p.name||"bez nazwy")+'" spellcheck="false" value="'
+      +p.color.toUpperCase()+'" oninput="hexInput(this,function(hex){findPigment('+p.key+').color=hex;})" onblur="render()">';
+    h+='<select aria-label="Rola pigmentu '+esc(p.name||"bez nazwy")+'" onchange="findPigment('+p.key+').role=this.value">';
+    ROLES.forEach(function(role){
+      h+='<option value="'+role+'"'+(p.role===role?" selected":"")+">"+role+"</option>";
+    });
+    h+="</select>";
+    h+='<label class="checkline"><input type="checkbox" class="big" aria-label="Na półce: '+esc(p.name||"pigment")
+      +'" '+(p.onShelf?"checked ":"")+'onchange="findPigment('+p.key+').onShelf=this.checked;render()">na półce</label>';
+    h+="</div></div>";
+    h+='<div class="stepper">'
+      +'<button type="button" class="minus" aria-label="Mniej kropli: '+esc(p.name||"pigment")
+      +'" onclick="stepDrops('+p.key+',-1)">−</button>'
+      +'<input aria-label="Krople: '+esc(p.name||"pigment")+'" inputmode="numeric" value="'+p.drops
+      +'" onchange="setDrops('+p.key+',this.value)">'
+      +'<button type="button" class="plus" aria-label="Więcej kropli: '+esc(p.name||"pigment")
+      +'" onclick="stepDrops('+p.key+',1)">+</button></div>';
+    h+="</div>";
+    h+='<div class="pig-foot"><span class="mono xs dim" id="share-'+p.key+'">'
+      +(tot>0?Math.round(p.drops/tot*100):0)+'% mieszanki</span>'
+      +'<button type="button" class="linkbtn" aria-label="Usuń pigment '+esc(p.name||"bez nazwy")+'" '
+      +(cur().pigments.length<=1?"disabled ":"")
+      +'onclick="removePigment('+p.key+')">usuń pigment</button></div>';
+    h+="</li>";
+  });
+  h+="</ul>";
+  h+='<div class="flexrow" style="margin-top:1rem">';
+  h+='<button type="button" class="btn btn-gold" style="padding:1rem 1.3rem" onclick="applySuggestion()">Dobierz proporcje do celu ('+S.cap+" kropli)</button>";
+  h+='<button type="button" class="btn" '+(cur().pigments.length>=14?"disabled ":"")
+    +'onclick="cur().pigments.push(pigment(\'Nowy pigment\',\'#888888\'));render()">+ Dodaj pigment</button>';
+  h+='<button type="button" class="btn" onclick="cur().pigments.forEach(function(p){p.drops=0});render()">Wyzeruj krople</button>';
+  h+="</div>";
+  h+='<p class="xs dim" style="margin-top:.6rem">Podgląd liczy mieszanie pigmentów w przybliżeniu (Kubelka–Munk). Prawdziwy pigment w kubeczku i na skórze zachowa się inaczej — proporcje to punkt wyjścia do próby.</p>';
+  h+="</section>";
+  return h;
+}
+function syncTargetHex(){
+  var el=document.getElementById("target-hex");
+  if(el)el.value=cur().target.toUpperCase();
+}
+function hexInput(input,apply){
+  var v=input.value.trim();
+  if(v&&v.charAt(0)!=="#")v="#"+v;
+  if(isHex(v)){apply(v.toLowerCase());refreshMixerLive();}
+}
+function stepDrops(key,delta){
+  var p=findPigment(key);if(!p)return;
+  p.drops=Math.min(999,Math.max(0,p.drops+delta));
+  render();
+}
+function setDrops(key,value){
+  var p=findPigment(key);if(!p)return;
+  var v=Math.floor(Number(value));
+  p.drops=isFinite(v)?Math.min(999,Math.max(0,v)):0;
+  render();
+}
+function removePigment(key){
+  cur().pigments=cur().pigments.filter(function(p){return p.key!==key;});
+  render();
+}
+/* ---------- Ekran 3: Receptura ---------- */
+function screenRecipe(){
+  var m=meta(),r=resultColor(),d=deltaNow(),tot=totalDrops();
+  var active=cur().pigments.filter(function(p){return p.drops>0;});
+  var h='<section aria-label="Receptura" style="margin-top:1.5rem">';
+  h+='<h2 style="font-size:1.9rem">Receptura</h2>';
+  h+='<p class="small dim" style="margin-top:.3rem">Karta do kubeczka: wielkie liczby kropli, czytelne z odległości stanowiska pracy.</p>';
+  h+='<div class="labcard" style="margin-top:1rem;padding:1.25rem">';
+  h+='<div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.8rem;border-bottom:1px dashed #cbbfa3;padding-bottom:1rem">';
+  h+="<div>"+'<p class="mono" style="font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#71685a">Pigment Lab · '+m.label+(S.session?" · "+esc(S.session):"")+"</p>"
+    +'<p style="font-family:var(--serif);font-size:1.5rem;margin-top:.3rem">'+esc(S.projectName.trim()||"Receptura robocza")+"</p>"
+    +(S.recipeName.trim()?'<p class="small" style="color:#71685a">'+esc(S.recipeName)+"</p>":"")
+    +(S.batch.trim()?'<p class="mono xs" style="color:#71685a">Partia: '+esc(S.batch)+"</p>":"")
+    +"</div>";
+  h+='<div style="display:flex;overflow:hidden;border-radius:.6rem;border:1px solid #ddd2bd">'
+    +'<div style="height:4rem;width:4rem;display:flex;align-items:flex-end;padding:.4rem;font-family:var(--mono);font-size:10px;font-weight:600;background:'
+    +cur().target+";color:"+textOn(cur().target)+'">CEL</div>'
+    +'<div style="height:4rem;width:4rem;display:flex;align-items:flex-end;padding:.4rem;font-family:var(--mono);font-size:10px;font-weight:600;background:'
+    +(r||"#e7dfcf")+";color:"+(r?textOn(r):"#71685a")+'">WYNIK</div></div>';
+  h+="</div>";
+  if(active.length===0){
+    h+='<p class="small" style="padding:1.5rem 0;text-align:center;color:#71685a">Brak kropli w mieszance. Wróć do Miksera i dobierz proporcje.</p>';
+  }else{
+    h+='<ul class="recipe-lines">';
+    active.forEach(function(p){
+      h+="<li>"
+        +'<span role="img" aria-label="Próbka: '+esc(p.name)+'" style="width:2.8rem;height:2.8rem;flex-shrink:0;border-radius:.6rem;border:1px solid rgb(0 0 0/.2);background:'+p.color+'"></span>'
+        +'<div style="flex:1;min-width:0"><p style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.name)+"</p>"
+        +'<p class="mono xs" style="color:#71685a">'+esc(p.role)+" · "+p.color.toUpperCase()+" · "
+        +(tot?Math.round(p.drops/tot*100):0)+"% · ok. "+(p.drops*0.05).toFixed(2).replace(".",",")+" ml</p></div>"
+        +'<p style="flex-shrink:0;text-align:right"><span style="font-family:var(--serif);font-size:3.1rem;line-height:1;font-weight:600;color:var(--gold)">'
+        +p.drops+'</span><span class="mono xs" style="color:#71685a;margin-left:.3rem">kr.</span></p>'
+        +"</li>";
+    });
+    h+="</ul>";
+  }
+  h+='<div style="border-top:1px dashed #cbbfa3;padding-top:1rem">';
+  h+='<div style="height:.8rem;overflow:hidden;border-radius:999px;background:#ece4d3" role="img" aria-label="Wypełnienie kubeczka: '+tot+" z "+S.cap+' kropli">'
+    +'<div style="height:100%;border-radius:999px;width:'+Math.min(100,tot/S.cap*100)+"%;background:"+m.color+'"></div></div>';
+  h+='<div class="small" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-top:.6rem;color:#4c463c">'
+    +"<span>Razem <strong style=\"font-family:var(--serif);font-size:1.15rem;color:var(--gold)\">"+tot+"</strong> kropli · kubeczek "+S.cap+" kr.</span>"
+    +(d!=null?"<span>ΔE "+d.toFixed(1)+" — "+deltaText(d)+"</span>":"")
+    +"</div>";
+  h+='<p class="xs" style="margin-top:.5rem;color:#71685a">Punkt startowy do testu na próbce. Bez gwarancji koloru po wygojeniu.</p>';
+  h+="</div></div>";
+  h+='<div class="flexrow" style="margin-top:1rem">'
+    +'<button type="button" class="btn btn-gold" style="padding:1rem 1.3rem" onclick="copyRecipe()">Kopiuj recepturę</button>'
+    +'<button type="button" class="btn" onclick="goScreen(3)">Sprawdź na skórze</button></div>';
+  h+='<h3 style="font-size:1.25rem;margin-top:2rem">'+(S.editingId!=null?"Zapisana receptura — edycja":"Zapisz recepturę")+"</h3>";
+  h+='<div class="form-grid">';
+  h+='<div><label class="label" for="project-name">'+esc(m.projectLabel)+"</label>"
+    +'<input id="project-name" class="input" placeholder="'+esc(m.projectPlaceholder)+'" value="'
+    +esc(S.projectName)+'" oninput="S.projectName=this.value"></div>';
+  h+='<div><label class="label" for="recipe-name">Nazwa receptury <span class="dim">(opcjonalnie)</span></label>'
+    +'<input id="recipe-name" class="input" placeholder="'
+    +(S.mode==="pmu"?"np. brąz neutralny, lekka korekta":"np. brąz na cienie")+'" value="'
+    +esc(S.recipeName)+'" oninput="S.recipeName=this.value"></div>';
+  h+='<div><label class="label" for="session">Etap</label>'
+    +'<select id="session" class="input" aria-label="Etap sesji lub zabiegu" onchange="S.session=this.value">'
+    +'<option value="">— wybierz —</option>';
+  m.sessions.forEach(function(s){
+    h+='<option value="'+esc(s)+'"'+(S.session===s?" selected":"")+">"+esc(s)+"</option>";
+  });
+  h+="</select></div>";
+  h+='<div><label class="label" for="batch">Partia pigmentu <span class="dim">'
+    +(S.mode==="pmu"?"(lot z butelki)":"(opcjonalnie)")+"</span></label>"
+    +'<input id="batch" class="input" placeholder="np. LOT 2411-08" value="'
+    +esc(S.batch)+'" oninput="S.batch=this.value"></div>';
+  h+='<div class="wide"><label class="label" for="recipe-notes">Notatka / wynik testu</label>'
+    +'<textarea id="recipe-notes" class="input" rows="2" placeholder="np. na próbce wyszło ciemniej, następnym razem −2 kr. czerni" '
+    +'oninput="S.notes=this.value">'+esc(S.notes)+"</textarea></div>";
+  h+="</div>";
+  if(S.formError)h+='<p class="err" role="alert" style="color:'+m.color+'">'+esc(S.formError)+"</p>";
+  h+='<div class="flexrow" style="margin-top:1rem">'
+    +'<button type="button" class="btn btn-gold" style="padding:1rem 1.3rem" onclick="trySave(false)">'
+    +(S.editingId!=null?"Zapisz zmiany":"Zapisz recepturę")+"</button>"
+    +(S.editingId!=null?'<button type="button" class="btn" onclick="trySave(true)">Zapisz jako nową</button>':"")
+    +'<button type="button" class="btn" onclick="newRecipe()">Nowa receptura</button></div>';
+  h+='<p class="xs dim" style="margin-top:.6rem">W wersji testowej receptury zapisują się tylko na tym urządzeniu (w przeglądarce).</p>';
+  h+="</section>";
+  return h;
+}
+/* ---------- Ekran 4: Skóra ---------- */
+function skinPreviewHTML(){
+  var r=resultColor();
+  if(!r)return '<p class="small" style="padding:2rem 0;text-align:center;color:#71685a">Brak mieszanki do podglądu. Dobierz proporcje w Mikserze.</p>';
+  var skin=skinColor(S.skinTone,S.undertone);
+  var fresh=onSkin(r,skin,0),healed=onSkin(r,skin,1),mid=onSkin(r,skin,S.healedPct/100);
+  var h='<div class="duo">'
+    +'<div class="half" style="background:'+fresh+";color:"+textOn(fresh)+'"><span class="tag">Świeży</span>'
+    +'<span class="hex">'+fresh.toUpperCase()+"</span></div>"
+    +'<div class="half" style="background:'+healed+";color:"+textOn(healed)+'"><span class="tag">Po wygojeniu</span>'
+    +'<span class="hex">'+healed.toUpperCase()+"</span></div></div>";
+  h+='<div style="padding:1rem .3rem .2rem">'
+    +'<div id="healed-mid" role="img" aria-label="Podgląd przejścia świeży do wygojonego: '+S.healedPct+' procent" '
+    +'style="height:4rem;display:flex;align-items:center;justify-content:center;border-radius:.8rem;border:1px solid #ddd2bd;background:'+mid+'">'
+    +'<span id="healed-mid-label" class="mono" style="font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:'+textOn(mid)+'">'
+    +(S.healedPct===0?"dzień zabiegu":S.healedPct===100?"po wygojeniu":"gojenie "+S.healedPct+"%")
+    +"</span></div>"
+    +'<label for="healed-range" class="small" style="display:flex;justify-content:space-between;font-weight:500;color:#4c463c;margin-top:.4rem"><span>Świeży</span><span>Wygojony</span></label>'
+    +'<input id="healed-range" type="range" class="lab-range" min="0" max="100" value="'+S.healedPct
+    +'" aria-label="Przejście od świeżego pigmentu do wygojonego" oninput="healedSlide(this.value)">'
+    +"</div>";
+  return h;
+}
+function healedSlide(value){
+  S.healedPct=Number(value);
+  var r=resultColor();if(!r)return;
+  var skin=skinColor(S.skinTone,S.undertone);
+  var mid=onSkin(r,skin,S.healedPct/100);
+  var box=document.getElementById("healed-mid"),label=document.getElementById("healed-mid-label");
+  if(box){box.style.background=mid;
+    box.setAttribute("aria-label","Podgląd przejścia świeży do wygojonego: "+S.healedPct+" procent");}
+  if(label){label.style.color=textOn(mid);
+    label.textContent=S.healedPct===0?"dzień zabiegu":S.healedPct===100?"po wygojeniu":"gojenie "+S.healedPct+"%";}
+}
+function screenSkin(){
+  var r=resultColor();
+  var h='<section aria-label="Podgląd na skórze przed i po wygojeniu" style="margin-top:1.5rem">';
+  h+='<h2 style="font-size:1.9rem">Skóra: przed i po</h2>';
+  h+='<p class="small dim" style="margin-top:.3rem;max-width:42rem">Ten sam pigment wygląda inaczej świeżo i po wygojeniu: zwykle jaśnieje, traci nasycenie i chłodnieje. Podgląd jest orientacyjny — pomaga ustawić oczekiwania klientki przed zabiegiem.</p>';
+  h+='<h3 style="font-size:1.25rem;margin-top:1.5rem">Odcień skóry (Fitzpatrick)</h3>';
+  h+='<div class="fitz" role="group" aria-label="Odcień skóry Fitzpatrick">';
+  FITZPATRICK.forEach(function(tone,i){
+    var active=S.skinTone===i+1;
+    h+='<button type="button" aria-label="Fitzpatrick '+FITZ_LABELS[i]+'" aria-pressed="'+active
+      +'" onclick="S.skinTone='+(i+1)+';render()" style="background:'+tone+";color:"+textOn(tone)
+      +";border-color:"+(active?"var(--gold)":"var(--border)")+";border-width:"+(active?3:1)+'px">'
+      +FITZ_LABELS[i]+"</button>";
+  });
+  h+="</div>";
+  h+='<h3 style="font-size:1.25rem;margin-top:1.5rem">Podton</h3>';
+  h+='<div class="pillrow" role="group" aria-label="Podton skóry">';
+  UNDERTONES.forEach(function(u){
+    h+='<button type="button" class="pill" aria-pressed="'+(S.undertone===u)
+      +'" onclick="S.undertone=\''+u+'\';render()">'+u+"</button>";
+  });
+  h+="</div>";
+  if(S.mode==="pmu"){
+    h+='<p class="small dim" style="margin-top:.6rem;max-width:42rem">Podton chłodny i oliwkowy częściej wyciąga pigment w szarość — wtedy w mikserze przyda się korektor. Ciepły podton wzmacnia czerwienie, zwłaszcza na ustach.</p>';
+  }
+  h+='<div class="labcard" style="margin-top:1.5rem;padding:.75rem">'+skinPreviewHTML()+"</div>";
+  if(r){
+    h+='<div style="margin-top:1rem">'+eyebrow("Po wygojeniu na każdym odcieniu");
+    h+='<div class="strip" style="height:3.2rem" role="img" aria-label="Wynik po wygojeniu na sześciu odcieniach skóry Fitzpatrick">';
+    FITZPATRICK.forEach(function(tone,i){
+      var c=onSkin(r,skinColor(i+1,S.undertone),1);
+      h+='<div style="background:'+c+";color:"+textOn(c)
+        +';display:flex;align-items:flex-end;justify-content:center;padding-bottom:.15rem;font-family:var(--mono);font-size:10px;font-weight:600">'
+        +FITZ_LABELS[i]+"</div>";
+    });
+    h+="</div>";
+    h+='<p class="xs dim" style="margin-top:.5rem">Symulacja orientacyjna. Rzeczywisty efekt zależy od pigmentu, techniki, skóry i pielęgnacji.</p></div>';
+  }
+  h+="</section>";
+  return h;
+}
+/* ---------- Ekran 5: Pętla wygojenia ---------- */
+function screenHealed(){
+  var m=meta(),r=resultColor(),d=deltaNow();
+  var h='<section aria-label="Pętla wygojenia" style="margin-top:1.5rem">';
+  h+='<h2 style="font-size:1.9rem">Pętla wygojenia</h2>';
+  h+='<p class="small dim" style="margin-top:.3rem;max-width:42rem">To, czego nie ma konkurencja: receptura nie kończy się na sesji. Wraca po wygojeniu jako korekta na poprawkę — i z każdą klientką Twoje proporcje robią się dokładniejsze.</p>';
+  var steps=[
+    ["1","Receptura z półki","Cel, proporcje w kroplach, ΔE i partia pigmentu zapisane przy projekcie."],
+    ["2",S.mode==="pmu"?"Zabieg":"Sesja",S.mode==="pmu"
+      ?"Zabieg z kartą klientki: podton, Fitzpatrick i etap w jednym miejscu."
+      :"Sesja z kubeczkiem policzonym co do kropli, bez zgadywania."],
+    ["3","Po wygojeniu","Notatka, jak kolor osiadł: jaśniej, chłodniej, cieplej niż plan. Tu wpisujesz ją poniżej."],
+    ["4",S.mode==="pmu"?"Dopigmentowanie z korektą":"Kolejna sesja z korektą",
+      "Otwierasz recepturę, widzisz notatkę i korygujesz proporcje zamiast zaczynać od zera."]
+  ];
+  h+='<ol class="steps">';
+  steps.forEach(function(step,i){
+    h+="<li><div class=\"rail\"><span class=\"ball\" style=\"background:"+m.color+'">'+step[0]+"</span>"
+      +(i<steps.length-1?'<span class="line" aria-hidden="true"></span>':"")+"</div>"
+      +'<div class="body"><h3 style="font-family:var(--sans);font-weight:600">'+step[1]+"</h3>"
+      +'<p class="small dim" style="margin-top:.15rem;max-width:38rem">'+step[2]+"</p></div></li>";
+  });
+  h+="</ol>";
+  h+='<div class="card" style="padding:1.25rem">'+eyebrow("Bieżąca receptura");
+  h+='<p style="font-family:var(--serif);font-size:1.25rem;margin-top:.3rem">'
+    +esc(S.projectName.trim()||"Receptura robocza (bez nazwy projektu)")+"</p>";
+  h+='<p class="mono xs dim" style="margin-top:.3rem">'+m.label+" · cel "+cur().target.toUpperCase()
+    +" → wynik "+(r?r.toUpperCase():"—")+(d!=null?" · ΔE "+d.toFixed(1):"")+" · "+totalDrops()+" kr."
+    +(S.batch.trim()?" · partia "+esc(S.batch.trim()):"")+"</p>";
+  h+='<label class="checkline" style="margin-top:.8rem"><input type="checkbox" class="big" '
+    +'aria-label="Oznacz recepturę jako wygojoną" '+(S.healed?"checked ":"")
+    +'onchange="S.healed=this.checked">Praca jest już wygojona</label>';
+  h+='<div style="margin-top:.6rem"><label class="label" for="healed-note">Jak kolor osiadł po wygojeniu?</label>'
+    +'<textarea id="healed-note" class="input" rows="3" placeholder="'
+    +(S.mode==="pmu"
+      ?"np. po 5 tygodniach chłodniej niż plan — na dopigmentowaniu +2 kr. korektora pomarańczowego"
+      :"np. po wygojeniu jaśniej o ton — na sesji 2 dodać 2 kr. brązu, mniej bieli")
+    +'" oninput="S.healedNote=this.value">'+esc(S.healedNote)+"</textarea></div>";
+  if(S.formError)h+='<p class="err" role="alert" style="color:'+m.color+'">'+esc(S.formError)+"</p>";
+  h+='<div class="flexrow" style="margin-top:1rem">'
+    +'<button type="button" class="btn btn-gold" style="padding:1rem 1.3rem" onclick="trySave(false)">Zapisz notatkę wygojenia</button>'
+    +'<button type="button" class="btn" onclick="goScreen(5)">Zobacz zapisane</button></div>';
+  h+='<p class="xs dim" style="margin-top:.7rem">W wersji Pro do notatki dołączysz zdjęcie po wygojeniu, a aplikacja podpowie korektę proporcji na poprawkę.</p>';
+  h+="</div></section>";
+  return h;
+}
+/* ---------- Ekran 6: Zapisane ---------- */
+function screenSaved(){
+  var saved=S.recipes;
+  var visible=saved.filter(function(r){
+    return S.libraryFilter==="wszystkie"||r.mode===S.libraryFilter;});
+  var h='<section aria-label="Zapisane receptury" style="margin-top:1.5rem">';
+  h+='<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem">';
+  h+='<h2 style="font-size:1.9rem">Zapisane receptury'
+    +(saved.length>0?'<span class="gold" style="margin-left:.5rem;font-size:1.25rem">'+saved.length+"</span>":"")
+    +"</h2>";
+  h+='<div class="flexrow">'
+    +(saved.length>0?'<button type="button" class="btn" onclick="downloadBackup()">Pobierz kopię (JSON)</button>':"")
+    +'<button type="button" class="btn btn-gold" onclick="newRecipe()">Nowa receptura</button></div>';
+  h+="</div>";
+  h+='<p class="xs dim" style="margin-top:.4rem">W wersji testowej receptury trzymamy tylko na tym urządzeniu — pobierz kopię, jeśli chcesz je przenieść.</p>';
+  h+='<div class="pillrow" role="group" aria-label="Filtr zapisanych receptur" style="margin-top:1rem">';
+  [["wszystkie","Wszystkie"],["tattoo","Tattoo"],["pmu","PMU"]].forEach(function(pair){
+    h+='<button type="button" class="pill" style="text-transform:none" aria-pressed="'
+      +(S.libraryFilter===pair[0])+'" onclick="S.libraryFilter=\''+pair[0]+'\';render()">'+pair[1]+"</button>";
+  });
+  h+="</div>";
+  if(visible.length===0){
+    h+='<div class="card" style="margin-top:1.5rem;padding:1.5rem;text-align:center;border-style:dashed">'
+      +'<p style="font-family:var(--serif);font-size:1.25rem">Nic tu jeszcze nie ma</p>'
+      +'<p class="small dim" style="margin:.4rem auto 0;max-width:28rem">Dobierz proporcje w Mikserze, zapisz recepturę przy projekcie — otworzysz ją stąd przed kolejną sesją albo dopigmentowaniem.</p>'
+      +'<button type="button" class="btn btn-gold" style="margin-top:1rem;padding:1rem 1.3rem" onclick="goScreen(1)">Przejdź do Miksera</button></div>';
+  }
+  h+='<ul class="saved-grid">';
+  visible.forEach(function(recipe){
+    var dropsTotal=recipe.ingredients.reduce(function(s,i){return s+i.drops;},0);
+    var rm=MODE_META[recipe.mode];
+    var editing=S.editingId===recipe.id;
+    h+='<li class="card" style="padding:1rem;border-color:'+(editing?rm.color:"var(--border)")
+      +";border-width:"+(editing?2:1)+'px">';
+    h+='<div style="display:flex;align-items:flex-start;gap:.8rem">';
+    h+='<div style="display:flex;flex-shrink:0;overflow:hidden;border-radius:.6rem;border:1px solid var(--border);background:var(--card);padding:2px">'
+      +'<div title="Cel '+recipe.targetColor.toUpperCase()+'" style="height:3.5rem;width:2.2rem;border-radius:.4rem 0 0 .4rem;background:'+recipe.targetColor+'"></div>'
+      +'<div title="Wynik '+recipe.resultColor.toUpperCase()+'" style="height:3.5rem;width:2.2rem;border-radius:0 .4rem .4rem 0;background:'+recipe.resultColor+'"></div></div>';
+    h+='<div style="flex:1;min-width:0">'
+      +'<p style="font-family:var(--serif);font-size:1.12rem;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(recipe.projectName)+"</p>"
+      +'<p style="margin-top:.3rem;display:flex;flex-wrap:wrap;gap:.35rem">'
+      +'<span class="tagchip" style="background:'+rm.color+';color:#fff">'+rm.label+"</span>"
+      +(recipe.session?'<span class="tagchip plain">'+esc(recipe.session)+"</span>":"")
+      +(recipe.healed?'<span class="tagchip healed">wygojona</span>':"")
+      +"</p>"
+      +(recipe.recipeName?'<p class="small dim" style="margin-top:.3rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(recipe.recipeName)+"</p>":"")
+      +"</div></div>";
+    var ing=recipe.ingredients.filter(function(i){return i.drops>0;})
+      .map(function(i){return esc(i.name)+" "+i.drops+" kr.";}).join(" · ");
+    h+='<p class="small" style="margin-top:.8rem;line-height:1.55">'+(ing||"bez kropli")+"</p>";
+    var dateStr="";
+    try{dateStr=new Date(recipe.updatedAt).toLocaleDateString("pl-PL",
+      {day:"numeric",month:"short",year:"numeric"});}catch(e){}
+    h+='<p class="mono xs dim" style="margin-top:.3rem">cel '+recipe.targetColor.toUpperCase()
+      +" → wynik "+recipe.resultColor.toUpperCase()+" · "+dropsTotal+" kr. · skóra "
+      +(FITZ_LABELS[recipe.skinTone-1]||recipe.skinTone)+", "+esc(recipe.undertone)
+      +(recipe.batch?" · partia "+esc(recipe.batch):"")+(dateStr?" · "+dateStr:"")+"</p>";
+    if(recipe.healedNote){
+      h+='<p class="small dim" style="margin-top:.6rem;border-left:2px solid var(--gold);padding-left:.7rem">Po wygojeniu: '+esc(recipe.healedNote)+"</p>";
+    }else if(recipe.notes){
+      h+='<p class="small dim" style="margin-top:.6rem">'+esc(recipe.notes)+"</p>";
+    }
+    h+='<div class="flexrow" style="margin-top:.8rem">'
+      +'<button type="button" class="btn btn-ink" style="padding:.7rem 1.1rem;font-size:.92rem" onclick="openRecipe('+recipe.id+')">Otwórz recepturę</button>';
+    if(S.confirmDeleteId===recipe.id){
+      h+='<button type="button" class="btn" style="padding:.7rem 1.1rem;font-size:.92rem;font-weight:600;color:#fff;background:'
+        +rm.color+";border-color:"+rm.color+'" onclick="deleteRecipe('+recipe.id+')">Tak, usuń</button>'
+        +'<button type="button" class="btn" style="padding:.7rem 1.1rem;font-size:.92rem" onclick="S.confirmDeleteId=null;render()">Anuluj</button>';
+    }else{
+      h+='<button type="button" class="linkbtn" aria-label="Usuń recepturę '+esc(recipe.projectName)
+        +'" onclick="S.confirmDeleteId='+recipe.id+';render()">usuń</button>';
+    }
+    h+="</div></li>";
+  });
+  h+="</ul>";
+  h+='<div class="card" style="margin-top:2rem;padding:1.25rem">'+eyebrow("W wersji Pro");
+  h+='<div class="small" style="display:grid;gap:.7rem;margin-top:.6rem">';
+  ["Eksport karty receptury PDF i kod QR do stanowiska",
+   "Zdjęcia po wygojeniu i podpowiedź korekty na poprawkę",
+   "Inwentarz butelek, partie i terminy ważności (REACH)",
+   "Wspólna biblioteka studia i synchronizacja urządzeń"].forEach(function(item){
+    h+='<p style="display:flex;gap:.5rem"><span style="font-family:var(--serif);color:var(--gold)">—</span>'+item+"</p>";
+  });
+  h+="</div></div></section>";
+  return h;
+}
+render();
+</script>
+</body>
+</html>
