@@ -11,7 +11,7 @@
 :root{
   color-scheme:light dark;
   --bg:#f6f1e7; --surface:#fffdf8; --surface-2:#ece4d3; --card:#fffdf8;
-  --text:#26241f; --dim:#71685a; --border:#ddd2bd;
+  --text:#26241f; --dim:#57503f; --border:#ddd2bd;
   --gold:#a8842c; --on-accent:#fffdf8;
   --ink:#26241f; --on-ink:#f6f1e7;
   --mode:#147a74;
@@ -22,7 +22,7 @@
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#1d1b17; --surface:#29261f; --surface-2:#353026; --card:#f6f1e7;
-    --text:#f0e9da; --dim:#b3a78f; --border:#453d2d;
+    --text:#f0e9da; --dim:#cfc2a8; --border:#453d2d;
     --gold:#c39a3d; --on-accent:#211d14;
     --ink:#f0e9da; --on-ink:#26241f;
   }
@@ -41,7 +41,7 @@ p{margin:0}
 .mono{font-family:var(--mono)}
 .gold{color:var(--gold)}
 .dim{color:var(--dim)}
-.small{font-size:.875rem}.xs{font-size:.75rem}
+.small{font-size:.9rem}.xs{font-size:.82rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border-radius:.6rem;border:1px solid var(--border);
   background:var(--surface);color:var(--text);padding:.8rem 1.1rem;font-size:1rem;font-weight:500;text-decoration:none}
 .btn-gold{background:var(--gold);border-color:var(--gold);color:var(--on-accent);font-weight:600}
@@ -65,7 +65,7 @@ input[type=range].lab-range::-webkit-slider-thumb{-webkit-appearance:none;appear
   border-radius:999px;background:#fffdf8;border:3px solid #26241f;cursor:pointer}
 input[type=range].lab-range::-moz-range-track{height:6px;border-radius:999px;background:#ddd2bd}
 input[type=range].lab-range::-moz-range-thumb{width:28px;height:28px;border-radius:999px;background:#fffdf8;border:3px solid #26241f;cursor:pointer}
-input[type=checkbox].big{width:26px;height:26px;accent-color:#a8842c;flex-shrink:0}
+input[type=checkbox].big{width:34px;height:34px;accent-color:#a8842c;flex-shrink:0;cursor:pointer}
 .demo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;background:var(--ink);color:var(--on-ink);
   border-radius:.8rem;padding:.65rem 1rem;margin-top:.8rem}
 .demo-badge{font-family:var(--mono);font-weight:700;letter-spacing:.2em;background:var(--gold);color:var(--on-accent);
@@ -107,19 +107,19 @@ nav.screens .num{font-family:var(--mono);font-size:.75rem;color:var(--gold);marg
 .chip .dot{width:26px;height:26px;border-radius:999px;border:1px solid rgb(0 0 0/.2)}
 .sharebar{display:flex;height:1rem;overflow:hidden;border-radius:999px;border:1px solid var(--border);background:var(--card);margin-top:1rem}
 .shelf{list-style:none;margin:.5rem 0 0;padding:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.shelf li{padding:.8rem 0;border-bottom:1px solid var(--border)}
+.shelf li{padding:1.15rem 0;border-bottom:1px solid var(--border)}
 .shelf li:last-child{border-bottom:none}
 .shelf li.off{opacity:.55}
-.pig-row{display:flex;align-items:flex-start;gap:.7rem}
+.pig-row{display:flex;align-items:flex-start;gap:.9rem}
 .pig-main{flex:1;min-width:0}
 @media(max-width:560px){
   .pig-row{flex-wrap:wrap}
   .pig-main{flex:1 1 calc(100% - 4.4rem)}
   .stepper{margin-left:auto}
 }
-.pig-sub{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.45rem}
-.pig-sub select{border-radius:.5rem;border:1px solid var(--border);background:var(--surface);padding:.45rem .5rem;font-size:.92rem;min-height:44px}
-.checkline{display:inline-flex;align-items:center;gap:.45rem;font-size:.95rem;font-weight:500;cursor:pointer;min-height:44px;padding:.2rem .3rem}
+.pig-sub{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:.7rem}
+.pig-sub select{border-radius:.5rem;border:1px solid var(--border);background:var(--surface);padding:.6rem .6rem;font-size:.98rem;min-height:52px}
+.checkline{display:inline-flex;align-items:center;gap:.6rem;font-size:1rem;font-weight:600;cursor:pointer;min-height:52px;padding:.5rem .8rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface)}
 .stepper{display:flex;align-items:center;gap:.3rem;flex-shrink:0}
 .stepper button{width:52px;height:56px;border-radius:.6rem;font-size:1.5rem;font-weight:600;line-height:1}
 .stepper .minus{border:1px solid var(--border);background:var(--surface);color:var(--text)}
@@ -127,8 +127,14 @@ nav.screens .num{font-family:var(--mono);font-size:.75rem;color:var(--gold);marg
 .stepper input{width:3.6rem;height:56px;border-radius:.6rem;border:1px solid var(--border);background:var(--surface);
   text-align:center;font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--gold)}
 .pig-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.2rem}
-.linkbtn{background:none;border:none;color:var(--dim);text-decoration:underline;text-underline-offset:3px;
-  font-size:.92rem;padding:.6rem .4rem;min-height:44px}
+.linkbtn{background:var(--surface);border:1px solid var(--border);border-radius:.6rem;color:var(--text);
+  font-size:.98rem;font-weight:500;padding:.8rem 1.1rem;min-height:52px;min-width:52px}
+.cup-status{margin-top:1rem;border:1px solid var(--border);background:var(--surface);border-radius:.8rem;padding:.8rem 1rem}
+.cup-status.over{border-color:#b3261e;background:#fbeae8;color:#7a1a14}
+@media(prefers-color-scheme:dark){.cup-status.over{background:#3d201d;color:#ffd9d4}}
+.cup-bar{height:.9rem;overflow:hidden;border-radius:999px;background:var(--surface-2);margin-top:.5rem}
+.cup-bar>div{height:100%;border-radius:999px;background:var(--gold)}
+.cup-status.over .cup-bar>div{background:#b3261e}
 .recipe-lines{list-style:none;margin:0;padding:0}
 .recipe-lines li{display:flex;align-items:center;gap:1rem;padding:.75rem 0;border-bottom:1px solid #ece4d3}
 .recipe-lines li:last-child{border-bottom:none}
@@ -298,8 +304,12 @@ function starterState(mode){
     pigment("Modyfikator żółty","#d9a441","modyfikator"),pigment("Róż ust","#b75a63"),
     pigment("Czerwień ust","#9e3548"),pigment("Rozcieńczalnik","#efe6da","rozcieńczalnik")
   ];
+  if(mode==="pmu")base.forEach(function(p){
+    if(p.name==="Róż ust"||p.name==="Czerwień ust")p.onShelf=false;});
   var target=MODE_META[mode].defaultTarget;
-  var drops=suggestDrops(base,target,16);
+  var shelf=base.filter(function(p){return p.onShelf;});
+  var shelfDrops=suggestDrops(shelf,target,16),drops=base.map(function(){return 0;});
+  shelf.forEach(function(p,i){drops[base.indexOf(p)]=shelfDrops[i]||0;});
   base.forEach(function(p,i){p.drops=drops[i]||0;});
   return{target:target,pigments:base};
 }
@@ -324,6 +334,7 @@ var UNDERTONES=["chłodny","neutralny","ciepły","oliwkowy"];
 /* ============ stan + zapis lokalny (demo: bez serwera) ============ */
 var LS_RECIPES="pigmentlab_demo_recipes_v1";
 var LS_BETA="pigmentlab_demo_beta_v1";
+var LS_STATE="pigmentlab_demo_state_v1";
 function loadJSON(key,fallback){
   try{var raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback;}
   catch(e){return fallback;}
@@ -331,6 +342,49 @@ function loadJSON(key,fallback){
 function saveJSON(key,value){
   try{localStorage.setItem(key,JSON.stringify(value));return true;}
   catch(e){return false;}
+}
+function validPigment(p){
+  return p&&typeof p.name==="string"&&isHex(p.color||"")&&ROLES.indexOf(p.role)>=0
+    &&isFinite(p.drops)&&p.drops>=0&&p.drops<=999&&isFinite(p.key);
+}
+function restoreState(S){
+  var saved=loadJSON(LS_STATE,null);
+  if(!saved||typeof saved!=="object")return S;
+  if(saved.mode==="tattoo"||saved.mode==="pmu")S.mode=saved.mode;
+  if(isFinite(saved.screen))S.screen=Math.min(5,Math.max(0,Math.floor(saved.screen)));
+  ["tattoo","pmu"].forEach(function(m){
+    var st=saved.states&&saved.states[m];
+    if(st&&isHex(st.target||"")&&Array.isArray(st.pigments)
+      &&st.pigments.length>=1&&st.pigments.length<=14&&st.pigments.every(validPigment)){
+      S.states[m]={target:st.target,pigments:st.pigments.map(function(p){
+        return{key:p.key,name:p.name,color:p.color,role:p.role,
+          drops:Math.floor(p.drops),onShelf:!!p.onShelf};})};
+    }
+  });
+  var maxKey=0;
+  ["tattoo","pmu"].forEach(function(m){S.states[m].pigments.forEach(function(p){
+    if(p.key>maxKey)maxKey=p.key;});});
+  nextKey=maxKey+1;
+  if([10,16,25].indexOf(saved.cap)>=0)S.cap=saved.cap;
+  if(isFinite(saved.skinTone))S.skinTone=Math.min(6,Math.max(1,Math.floor(saved.skinTone)));
+  if(UNDERTONES.indexOf(saved.undertone)>=0)S.undertone=saved.undertone;
+  if(isFinite(saved.healedPct))S.healedPct=Math.min(100,Math.max(0,saved.healedPct));
+  ["projectName","recipeName","session","batch","notes","healedNote",
+   "libraryFilter","betaName","betaEmail","betaMode"].forEach(function(k){
+    if(typeof saved[k]==="string")S[k]=saved[k];});
+  S.healed=!!saved.healed;
+  S.editingId=isFinite(saved.editingId)?saved.editingId:null;
+  return S;
+}
+function persistState(){
+  saveJSON(LS_STATE,{
+    mode:S.mode,screen:S.screen,states:S.states,cap:S.cap,
+    skinTone:S.skinTone,undertone:S.undertone,healedPct:S.healedPct,
+    projectName:S.projectName,recipeName:S.recipeName,session:S.session,
+    batch:S.batch,notes:S.notes,healedNote:S.healedNote,healed:S.healed,
+    editingId:S.editingId,libraryFilter:S.libraryFilter,
+    betaName:S.betaName,betaEmail:S.betaEmail,betaMode:S.betaMode
+  });
 }
 var S={
   mode:"tattoo",screen:0,
@@ -343,6 +397,10 @@ var S={
   photoUrl:null,
   recipes:loadJSON(LS_RECIPES,[])
 };
+restoreState(S);
+document.addEventListener("input",persistState);
+document.addEventListener("change",persistState);
+window.addEventListener("beforeunload",persistState);
 function meta(){return MODE_META[S.mode];}
 function cur(){return S.states[S.mode];}
 function totalDrops(){return cur().pigments.reduce(function(s,p){return s+p.drops;},0);}
@@ -558,6 +616,7 @@ function render(){
     +'onclick="goScreen('+(S.screen+1)+')">'+(S.screen<5?SCREENS[S.screen+1]:"Zapisane")+" →</button>"
     +"</div>";
   document.getElementById("app").innerHTML=h;
+  persistState();
 }
 /* ---------- Ekran 1: Start ---------- */
 function screenStart(){
@@ -704,6 +763,14 @@ function screenMixer(){
       +'">'+size+" kr.</button>";
   });
   h+="</div></div>";
+  var totNow=totalDrops(),overNow=totNow>S.cap;
+  h+='<div class="cup-status'+(overNow?" over":"")+'" role="status">'
+    +'<p style="font-weight:600">Razem '+totNow+" / "+S.cap+" kropli w kubeczku"
+    +(overNow?" — przepełniony o "+(totNow-S.cap)+" kr.":totNow===S.cap?" — pełny":"")+"</p>"
+    +'<div class="cup-bar" role="img" aria-label="Wypełnienie kubeczka: '+totNow+" z "+S.cap+' kropli">'
+    +'<div style="width:'+Math.min(100,totNow/S.cap*100)+'%"></div></div>'
+    +(cupWarning()?'<p class="small" style="margin-top:.5rem;font-weight:600">'+esc(cupWarning())+"</p>":"")
+    +"</div>";
   h+='<p class="small dim" style="margin-top:.3rem">Paleta startowa jest przykładowa — zmień nazwy i kolory na pigmenty, które faktycznie masz. Solver liczy tylko z zaznaczonych „na półce”.</p>';
   h+='<div id="share-bar">'+shareBarHTML()+"</div>";
   h+='<ul class="shelf">';
@@ -732,7 +799,8 @@ function screenMixer(){
       +'<input aria-label="Krople: '+esc(p.name||"pigment")+'" inputmode="numeric" value="'+p.drops
       +'" onchange="setDrops('+p.key+',this.value)">'
       +'<button type="button" class="plus" aria-label="Więcej kropli: '+esc(p.name||"pigment")
-      +'" onclick="stepDrops('+p.key+',1)">+</button></div>';
+      +'" '+(totalDrops()>=S.cap?"disabled ":"")
+      +'onclick="stepDrops('+p.key+',1)">+</button></div>';
     h+="</div>";
     h+='<div class="pig-foot"><span class="mono xs dim" id="share-'+p.key+'">'
       +(tot>0?Math.round(p.drops/tot*100):0)+'% mieszanki</span>'
@@ -761,15 +829,34 @@ function hexInput(input,apply){
   if(v&&v.charAt(0)!=="#")v="#"+v;
   if(isHex(v)){apply(v.toLowerCase());refreshMixerLive();}
 }
+function cupWarning(){
+  var tot=totalDrops();
+  if(tot>S.cap)return "Kubeczek przepełniony: "+tot+" / "+S.cap
+    +" kropli. Odejmij "+(tot-S.cap)+" kr. albo wybierz większy kubeczek.";
+  if(tot===S.cap)return "Kubeczek pełny: "+tot+" / "+S.cap
+    +" kropli. Żeby dodać kolejną, najpierw odejmij inną albo wybierz większy kubeczek.";
+  return "";
+}
 function stepDrops(key,delta){
   var p=findPigment(key);if(!p)return;
+  if(delta>0&&totalDrops()+delta>S.cap){
+    S.notice=cupWarning()||"Kubeczek ma "+S.cap+" kropli — więcej się nie zmieści.";
+    render();return;
+  }
   p.drops=Math.min(999,Math.max(0,p.drops+delta));
+  if(S.notice.indexOf("Kubeczek")===0)S.notice=cupWarning();
   render();
 }
 function setDrops(key,value){
   var p=findPigment(key);if(!p)return;
   var v=Math.floor(Number(value));
-  p.drops=isFinite(v)?Math.min(999,Math.max(0,v)):0;
+  var room=Math.max(0,S.cap-(totalDrops()-p.drops));
+  var wanted=isFinite(v)?Math.max(0,v):0;
+  p.drops=Math.min(room,wanted);
+  S.notice=wanted>room
+    ?"W kubeczku "+S.cap+" kr. zmieści się tu maksymalnie "+room
+      +" kr. — ustawiono "+p.drops+" kr. Razem "+totalDrops()+" / "+S.cap+" kr."
+    :cupWarning();
   render();
 }
 function removePigment(key){
@@ -819,6 +906,8 @@ function screenRecipe(){
     +"<span>Razem <strong style=\"font-family:var(--serif);font-size:1.15rem;color:var(--gold)\">"+tot+"</strong> kropli · kubeczek "+S.cap+" kr.</span>"
     +(d!=null?"<span>ΔE "+d.toFixed(1)+" — "+deltaText(d)+"</span>":"")
     +"</div>";
+  if(tot>S.cap)h+='<p class="small" role="alert" style="margin-top:.5rem;font-weight:700;color:#b3261e">'
+    +esc(cupWarning())+"</p>";
   h+='<p class="xs" style="margin-top:.5rem;color:#71685a">Punkt startowy do testu na próbce. Bez gwarancji koloru po wygojeniu.</p>';
   h+="</div></div>";
   h+='<div class="flexrow" style="margin-top:1rem">'
