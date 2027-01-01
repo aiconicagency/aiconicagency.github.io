@@ -1209,6 +1209,21 @@
     .tattoo-banner { padding: 2.5rem 1.5rem; }
     h1 { font-size: 2.2rem; }
   }
+
+  /* PRZYKLADY */
+  .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2.5rem}
+  .ex-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.6rem;display:flex;flex-direction:column;gap:.7rem;transition:border-color .2s,transform .2s}
+  .ex-card:hover{border-color:rgba(0,229,255,.4);transform:translateY(-3px)}
+  .ex-tag{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .ex-card h3{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;line-height:1.25}
+  .ex-card p{color:var(--muted);font-size:.95rem;flex:1}
+  .ex-price{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--text)}
+  .ex-price small{font-size:.85rem;font-weight:400;color:var(--muted)}
+  .ex-links{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.4rem}
+  .ex-links a{font-size:.9rem;font-weight:500;text-decoration:none;color:var(--accent)}
+  .ex-links a.ex-cta{background:var(--accent);color:#04141a;padding:.55rem 1.1rem;border-radius:100px;font-weight:600}
+  .ex-links a:hover{text-decoration:underline}
+  .ex-links a.ex-cta:hover{text-decoration:none;opacity:.88}
 </style>
 </head>
 <body>
@@ -1222,6 +1237,7 @@
   <ul class="nav-links">
     <li><a href="#uslugi">Usługi</a></li>
     <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#przyklady">Przykłady</a></li>
     <li><a href="websites.html">Strony WWW</a></li>
     <li><a href="#cennik">Cennik</a></li>
     <li><a href="#o-mnie">O mnie</a></li>
@@ -1238,6 +1254,7 @@
   <button class="mobile-nav-close" type="button" onclick="toggleMobileNav()">✕</button>
   <a href="#uslugi" onclick="toggleMobileNav()">Usługi</a>
   <a href="#portfolio" onclick="toggleMobileNav()">Portfolio</a>
+  <a href="#przyklady" onclick="toggleMobileNav()">Przykłady</a>
   <a href="websites.html">Strony WWW</a>
   <a href="#cennik" onclick="toggleMobileNav()">Cennik</a>
   <a href="#o-mnie" onclick="toggleMobileNav()">O mnie</a>
@@ -1484,6 +1501,66 @@
     <a class="video-modal-hd" id="portfolioVideoHd" href="video-hd.html">Obejrzyj lub pobierz pełną wersję HD →</a>
   </div>
 </div>
+
+
+<section id="przyklady">
+  <div class="section-inner">
+    <div class="section-tag reveal">Przykłady</div>
+    <h2 class="reveal">Zobacz, co możesz zamówić</h2>
+    <p class="section-sub reveal">Prawdziwe, opublikowane materiały i działające narzędzia — z ceną i słowem, które wystarczy napisać w wiadomości.</p>
+    <div class="ex-grid">
+      <article class="ex-card reveal">
+        <span class="ex-tag">Wideo · wnętrza</span>
+        <h3>Redesign pomieszczeń</h3>
+        <p>Ten sam pokój, inna historia. Realistyczna wizualizacja przed/after, która zatrzymuje wzrok w feedzie.</p>
+        <div class="ex-price">79–129 zł</div>
+        <div class="ex-links"><a href="https://facebook.com/reel/1489707169342378/" target="_blank" rel="noopener">Zobacz rolkę →</a><a class="ex-cta" href="#kontakt">Napisz: REDESIGN</a></div>
+      </article>
+      <article class="ex-card reveal">
+        <span class="ex-tag">Strona · gastronomia</span>
+        <h3>Animowane menu lokalu</h3>
+        <p>Menu na stronie, które przesuwa się płynnie na telefonie klienta. Bez PDF-a i zdjęcia kartki.</p>
+        <div class="ex-price">499 zł</div>
+        <div class="ex-links"><a href="menu-przyklad.html">Zobacz przykład →</a><a class="ex-cta" href="#kontakt">Napisz: START</a></div>
+      </article>
+      <article class="ex-card reveal">
+        <span class="ex-tag">Prezent personalizowany</span>
+        <h3>Magiczna Książeczka i Portret</h3>
+        <p>Bajka z imieniem dziecka albo portret ze zdjęcia, gotowy do druku lub w ramce. Podgląd przed zapłatą.</p>
+        <div class="ex-price">od 50 zł</div>
+        <div class="ex-links"><a href="#kontakt">Zapytaj o przykład →</a><a class="ex-cta" href="#kontakt">Napisz: MAGIA</a></div>
+      </article>
+      <article class="ex-card reveal">
+        <span class="ex-tag">Prezent personalizowany</span>
+        <h3>Album cyfrowy</h3>
+        <p>Wasze zdjęcia w animowanym albumie 3D, z własnym motywem. Prezent, który się ogląda, a nie odkłada.</p>
+        <div class="ex-price">99 zł</div>
+        <div class="ex-links"><a href="#kontakt">Zapytaj o przykład →</a><a class="ex-cta" href="#kontakt">Napisz: ALBUM</a></div>
+      </article>
+      <article class="ex-card reveal">
+        <span class="ex-tag">Narzędzie · tatuaż</span>
+        <h3>Generator wzorów tatuażu</h3>
+        <p>Wpisz pomysł, zobacz wzór na skórze i pobierz szablon do odbicia. Działa w przeglądarce.</p>
+        <div class="ex-price">do 3 wzorów gratis</div>
+        <div class="ex-links"><a href="generator/">Wypróbuj generator →</a><a class="ex-cta" href="#kontakt">Napisz: WZÓR</a></div>
+      </article>
+      <article class="ex-card reveal">
+        <span class="ex-tag">Narzędzie · tatuaż i PMU</span>
+        <h3>Pigment Lab</h3>
+        <p>Mieszanie pigmentów z proporcjami i zapisem receptury, dla tatuatorów i PMU. Wersja demo do testów.</p>
+        <div class="ex-price">demo</div>
+        <div class="ex-links"><a href="pigment-lab/">Otwórz demo →</a><a class="ex-cta" href="#kontakt">Napisz: TEST</a></div>
+      </article>
+      <article class="ex-card reveal">
+        <span class="ex-tag">Pakiety dla firm</span>
+        <h3>Reklamy wideo i grafiki</h3>
+        <p>Rolki, grafiki i pakiety social media dla lokalnych firm. Start 199 zł, Social Pack 499 zł, Video AI 799 zł.</p>
+        <div class="ex-price">od 199 zł</div>
+        <div class="ex-links"><a href="#cennik">Zobacz pakiety →</a><a class="ex-cta" href="#kontakt">Napisz: START</a></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- PRICING -->
 <section id="cennik" class="process-bg">
